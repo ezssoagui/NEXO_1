@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/*
+ * Design system NEXO — paleta "Verde-Petróleo & Off-White" (Design/message.txt, telas Stitch).
+ * Petróleo #395950 (menus), verde secundário #4D7064 (ações), off-white #F7F6F2 (fundo),
+ * branco (cards e folha de redação), amarelo #F2DC65 (destaques e gamificação, uso seletivo),
+ * grafite #202824 (texto), verde suave #E1EAE4 (badges). Modo escuro derivado (10.4).
+ */
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #f0f5f2;
+  --soft: #e1eae4;
+  --border: #e5e9e7;
+  --border-strong: #d1d9d5;
+  --text: #202824;
+  --muted: #5a6a64;
+  --subtle: #8b9e96;
+  --primary: #395950;
+  --primary-2: #4d7064;
+  --primary-dark: #2a423b;
+  --on-primary: #ffffff;
+  --link: #395950;
+  --accent: #f2dc65;
+  --accent-soft: #fef3c7;
+  --on-accent: #202824;
+  --accent-text: #92400e;
+  --success: #2b7a58;
+  --success-fill: #359169;
+  --success-soft: #e3f1ea;
+  --danger: #b3402f;
+  --danger-soft: #fbeae7;
+  --warning-soft: #fff7dc;
+  --sidebar: #395950;
+  --sidebar-text: #d1e0d9;
+  --sidebar-active: #4d7064;
+  --liquid: #4d7064;
+  --liquid-2: #6f9686;
+  --shadow: 0 1px 3px rgba(32, 40, 36, 0.05);
+  --shadow-lg: 0 12px 32px rgba(32, 40, 36, 0.12);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #121816;
+  --surface: #1a221f;
+  --surface-2: #202a26;
+  --soft: #263430;
+  --border: #2c3a35;
+  --border-strong: #3a4a44;
+  --text: #e6eeea;
+  --muted: #a3b5ad;
+  --subtle: #7d918a;
+  --primary: #4d7064;
+  --primary-2: #5f8676;
+  --primary-dark: #3d5c52;
+  --on-primary: #ffffff;
+  --link: #8cc2ae;
+  --accent: #e8d35c;
+  --accent-soft: #3b3518;
+  --on-accent: #1a1a12;
+  --accent-text: #f2dc65;
+  --success: #6fc9a2;
+  --success-fill: #4fae86;
+  --success-soft: #1d3329;
+  --danger: #f08a7a;
+  --danger-soft: #3a211d;
+  --warning-soft: #33301c;
+  --sidebar: #16201c;
+  --sidebar-text: #b8cbc3;
+  --sidebar-active: #2c4139;
+  --liquid: #5f8676;
+  --liquid-2: #7fa999;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-soft: var(--soft);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-primary: var(--primary);
+  --color-primary-2: var(--primary-2);
+  --color-primary-dark: var(--primary-dark);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: var(--accent-text);
+  --color-success: var(--success);
+  --color-success-fill: var(--success-fill);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-active: var(--sidebar-active);
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-epilogue), var(--font-inter), system-ui, sans-serif;
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-lg);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+:focus-visible {
+  outline: 2px solid var(--primary-2);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.bg-curves {
+  background-image: radial-gradient(circle at 100% 100%, var(--soft) 0%, transparent 55%);
+}
+.glass-tile {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.hero-petroleo {
+  background: linear-gradient(110deg, var(--primary) 0%, #32524a 55%, var(--primary-2) 100%);
+}
+[data-theme="dark"] .hero-petroleo {
+  background: linear-gradient(110deg, #2a423b 0%, #23382f 55%, #3d5c52 100%);
+}
+
+/* Conteúdo didático renderizado (aulas, resoluções) */
+.prose-nexo {
+  line-height: 1.7;
+  font-size: 15.5px;
+}
+.prose-nexo h2 { font-size: 1.15rem; font-weight: 700; margin: 1.6rem 0 0.6rem; }
+.prose-nexo h3 { font-size: 1rem; font-weight: 700; margin: 1.2rem 0 0.4rem; }
+.prose-nexo p { margin: 0.6rem 0; }
+.prose-nexo ul, .prose-nexo ol { margin: 0.5rem 0 0.5rem 1.25rem; }
+.prose-nexo ul { list-style: disc; }
+.prose-nexo ol { list-style: decimal; }
+.prose-nexo li { margin: 0.2rem 0; }
+.prose-nexo blockquote { border-left: 3px solid var(--accent); background: var(--surface-2); padding: 0.6rem 0.9rem; border-radius: 0 8px 8px 0; margin: 0.8rem 0; color: var(--text); }
+.prose-nexo code { background: var(--surface-2); border: 1px solid var(--border); padding: 0.05rem 0.35rem; border-radius: 6px; font-size: 0.9em; }
+.prose-nexo table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.92em; display: block; overflow-x: auto; }
+.prose-nexo th { text-align: left; background: var(--surface-2); font-weight: 600; }
+.prose-nexo th, .prose-nexo td { border: 1px solid var(--border); padding: 0.45rem 0.6rem; }
+.prose-nexo strong { font-weight: 700; }
+
+/* Folha de redação pautada (30 linhas) */
+.essay-sheet {
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--border) 31px, var(--border) 32px);
+  line-height: 32px;
+  background-attachment: local;
+}
+
+@keyframes wave {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.liquid-wave { animation: wave 6s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .liquid-wave { animation: none; }
+  * { transition-duration: 0ms !important; }
+}

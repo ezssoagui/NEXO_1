@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "petroleum": "#395950",
+        "petroleum-dark": "#2a423b",
+        "petroleum-light": "#4D7064",
+        "soft-green": "#E1EAE4",
+        "soft-green-light": "#F0F5F2",
+        "accent-yellow": "#F2DC65",
+        "graphite": "#202824",
+        "graphite-muted": "#5A6A64",
+        "warm-offwhite": "#F7F6F2",
+        "card-border": "#E5E9E7",
+        "primary": "#395950",
+        "primary-container": "#4D7064",
+        "on-primary": "#ffffff",
+        "surface": "#F7F6F2",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#F0F5F2",
+        "surface-container-high": "#E1EAE4",
+        "on-surface": "#202824",
+        "on-surface-variant": "#5A6A64",
+        "outline": "#8B9E96",
+        "error": "#BA1A1A"
+      },
+      borderRadius: {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+      },
+      spacing: {
+        "gutter": "1.5rem",
+        "space-md": "1rem",
+        "space-lg": "1.5rem",
+        "space-xl": "2rem",
+        "margin": "2rem",
+        "space-sm": "0.75rem",
+        "space-xs": "0.375rem"
+      },
+      fontFamily: {
+        "label-sm": ["Inter", "sans-serif"],
+        "body-sm": ["Inter", "sans-serif"],
+        "headline-sm": ["Inter", "sans-serif"],
+        "body-lg": ["Inter", "sans-serif"],
+        "body-md": ["Inter", "sans-serif"],
+        "headline-lg": ["Inter", "sans-serif"],
+        "headline-md": ["Inter", "sans-serif"],
+        "headline-xl": ["Inter", "sans-serif"],
+        "label-md": ["Inter", "sans-serif"]
+      },
+      fontSize: {
+        "label-sm": ["11px", { "lineHeight": "16px", "fontWeight": "600" }],
+        "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+        "headline-sm": ["15px", { "lineHeight": "22px", "fontWeight": "600" }],
+        "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+        "headline-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+        "headline-xl": ["30px", { "lineHeight": "38px", "fontWeight": "700" }],
+        "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }]
+      }
+    }
+  }
+};</script></head><body class="bg-warm-offwhite font-body-md text-graphite min-h-screen"><!-- Sidebar Navigation in Petroleum Green --><aside class="fixed left-0 top-0 h-full w-60 bg-petroleum shadow-[2px_0_12px_rgba(0,0,0,0.06)] z-50 flex flex-col justify-between py-space-lg"><div class="flex flex-col"><div class="px-space-lg flex items-center justify-between mb-space-xl"><a class="flex items-center gap-0.5 tracking-tight font-headline-lg text-headline-lg font-bold text-white select-none" href="#">nexo<span class="text-accent-yellow text-headline-xl leading-none font-bold">.</span></a><button class="p-space-xs rounded-lg text-soft-green/70 hover:text-white hover:bg-petroleum-dark/40 transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[20px]">first_page</span></button></div><nav class="flex flex-col gap-1 px-space-sm"><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full font-label-md text-label-md text-soft-green/80 hover:bg-white/10 hover:text-white transition-all" data-path="inicio" href="#"><span class="material-symbols-outlined text-[20px]">home</span><span>Início</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full font-label-md text-label-md bg-petroleum-light text-white font-semibold shadow-sm transition-all" data-path="estudar" href="#"><span class="material-symbols-outlined text-[20px]">menu_book</span><span>Estudar</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full font-label-md text-label-md text-soft-green/80 hover:bg-white/10 hover:text-white transition-all" data-path="questoes" href="#"><span class="material-symbols-outlined text-[20px]">task_alt</span><span>Questões</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full font-label-md text-label-md text-soft-green/80 hover:bg-white/10 hover:text-white transition-all" data-path="simulados" href="#"><span class="material-symbols-outlined text-[20px]">timer</span><span>Simulados</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full font-label-md text-label-md text-soft-green/80 hover:bg-white/10 hover:text-white transition-all" data-path="redacao" href="#"><span class="material-symbols-outlined text-[20px]">edit_note</span><span>Redação</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full font-label-md text-label-md text-soft-green/80 hover:bg-white/10 hover:text-white transition-all" data-path="desempenho" href="#"><span class="material-symbols-outlined text-[20px]">trending_up</span><span>Desempenho</span></a></nav></div><div class="flex flex-col gap-1 px-space-sm pt-space-md border-t border-white/10"><nav class="flex flex-col gap-1"><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full font-label-md text-label-md text-soft-green/80 hover:bg-white/10 hover:text-white transition-all" data-path="perfil" href="#"><span class="material-symbols-outlined text-[20px]">account_circle</span><span>Perfil</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full font-label-md text-label-md text-soft-green/80 hover:bg-white/10 hover:text-white transition-all" data-path="configuracoes" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Configurações</span></a></nav></div></aside><!-- Main Container --><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-white/90 backdrop-blur-md border-b border-card-border z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-xs font-label-md text-label-md text-graphite-muted"><span class="text-graphite font-semibold">Estudar</span><span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span><span class="text-graphite-muted">Trilhas &amp; Conteúdos</span></div><div class="flex items-center gap-space-md"><div class="relative flex items-center w-80 bg-soft-green-light border border-card-border rounded-full px-space-md py-1.5"><span class="material-symbols-outlined text-[18px] text-graphite-muted mr-2">search</span><input class="w-full bg-transparent border-0 font-body-sm text-body-sm text-graphite placeholder:text-graphite-muted/70 focus:outline-none" placeholder="Buscar conteúdo..." type="text"/></div><button class="w-9 h-9 rounded-full flex items-center justify-center text-graphite-muted hover:text-graphite hover:bg-soft-green-light transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">dark_mode</span></button><div class="w-8 h-8 rounded-full bg-petroleum flex items-center justify-center text-white"><span class="material-symbols-outlined text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-warm-offwhite min-h-screen px-space-xl py-space-xl"><div class="flex flex-col w-full">
+<!-- Top Nav & Breadcrumbs Module Navigation Bar -->
+<div class="flex flex-col gap-space-sm mb-space-lg">
+<!-- Breadcrumb Line -->
+<div class="flex flex-wrap items-center gap-space-xs font-label-md text-label-md text-graphite-muted">
+<a class="hover:text-petroleum transition-colors" href="#">Estudar</a>
+<span class="material-symbols-outlined text-[15px] text-outline">chevron_right</span>
+<a class="hover:text-petroleum transition-colors" href="#">Matemática</a>
+<span class="material-symbols-outlined text-[15px] text-outline">chevron_right</span>
+<a class="hover:text-petroleum transition-colors" href="#">Trigonometria</a>
+<span class="material-symbols-outlined text-[15px] text-outline">chevron_right</span>
+<span class="text-graphite-muted">Módulo 2: Ciclo Trigonométrico</span>
+<span class="material-symbols-outlined text-[15px] text-outline">chevron_right</span>
+<span class="text-graphite font-semibold">Aula 03: Redução ao 1º Quadrante e Simetrias</span>
+</div>
+<!-- Title, Badges & Action Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pt-1">
+<div class="flex flex-col gap-1.5">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-green text-petroleum font-label-sm text-label-sm font-semibold border border-petroleum/10">
+<span class="w-1.5 h-1.5 rounded-full bg-petroleum animate-pulse"></span>
+            Módulo 2 de 4
+          </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-card-border text-graphite-muted font-label-sm text-label-sm">
+            Aula 3 de 7
+          </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-card-border text-graphite-muted font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-graphite-muted">quiz</span>
+            4 Questões de Fixação
+          </span>
+</div>
+</div>
+<!-- Quick Session Controls -->
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-card-border text-graphite shadow-sm hover:bg-soft-green-light transition-all font-label-md text-label-md" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Aula Anterior</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-card-border text-petroleum shadow-sm hover:bg-soft-green-light transition-all font-label-md text-label-md" id="toggle-complete-btn" onclick="toggleLessonComplete()" type="button">
+<span class="material-symbols-outlined text-[18px] text-petroleum" id="complete-icon">check_circle</span>
+<span id="complete-text">Marcar como Concluída</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-petroleum text-white shadow-sm hover:bg-petroleum-light transition-all font-label-md text-label-md font-semibold" type="button">
+<span>Próxima Aula</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Body Grid: 68% Left Player/Content & 32% Right Syllabus -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN: Content Area (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Video Title & Primary Meta -->
+<div class="flex flex-col gap-1">
+<h1 class="font-headline-lg text-headline-lg text-graphite font-bold tracking-tight">
+          Redução ao 1º Quadrante: Simetria nos Eixos e Regra Prática dos Sinais
+        </h1>
+<p class="font-body-md text-body-md text-graphite-muted leading-relaxed">
+          Compreenda como projetar arcos de qualquer quadrante de volta ao referencial fundamental (0 a 90°), dominando a determinação imediata do sinal trigonométrico sem depender de decoreba.
+        </p>
+</div>
+<!-- Quick Interactive Tabs Navigation -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1" id="tab-nav">
+<button class="px-4 py-2 rounded-full font-label-md text-label-md transition-all bg-white border border-card-border text-graphite-muted hover:bg-soft-green-light hover:text-graphite" id="tab-btn-resumo" onclick="switchTab('resumo')" type="button">
+          Visão Geral &amp; Resumo
+        </button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md transition-all bg-white border border-card-border text-graphite-muted hover:bg-soft-green-light hover:text-graphite" id="tab-btn-formulas" onclick="switchTab('formulas')" type="button">
+          Material &amp; Fórmulas
+        </button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md transition-all bg-petroleum text-white font-semibold shadow-sm" id="tab-btn-exercicios" onclick="switchTab('exercicios')" type="button">
+<span>Exercícios Rápidos</span>
+</button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md transition-all bg-white border border-card-border text-graphite-muted hover:bg-soft-green-light hover:text-graphite" id="tab-btn-anotacoes" onclick="switchTab('anotacoes')" type="button">Explicação Ativa</button>
+</div>
+<!-- ACTIVE TAB CONTENT: Resumo Teórico & Fórmulas Chave -->
+<div class="flex flex-col gap-space-lg">
+<!-- Theoretical Synthesis Card -->
+<div class="p-space-lg rounded-xl bg-white border border-card-border shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-petroleum text-[22px]">auto_stories</span>
+<h2 class="font-headline-md text-headline-md text-graphite font-semibold">Resumo Teórico do Módulo</h2>
+</div>
+</div>
+<!-- Formula Callout Highlights -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm pt-1">
+<div class="p-4 rounded-xl bg-soft-green-light border border-card-border/60 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-petroleum font-bold uppercase tracking-wide">Seno</span>
+<span class="material-symbols-outlined text-[18px] text-petroleum">swap_vert</span>
+</div>
+<p class="font-headline-md text-headline-md text-graphite font-bold">Eixo Vertical (Y)</p>
+<p class="font-body-sm text-body-sm text-graphite-muted">Positivo no 1º e 2º quadrantes (+ acima da origem, − abaixo).</p>
+</div>
+<div class="p-4 rounded-xl bg-soft-green-light border border-card-border/60 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-petroleum font-bold uppercase tracking-wide">Cosseno</span>
+<span class="material-symbols-outlined text-[18px] text-petroleum">swap_horiz</span>
+</div>
+<p class="font-headline-md text-headline-md text-graphite font-bold">Eixo Horizontal (X)</p>
+<p class="font-body-sm text-body-sm text-graphite-muted">Positivo no 1º e 4º quadrantes (+ à direita da origem, − à esquerda).</p>
+</div>
+<div class="p-4 rounded-xl bg-soft-green-light border border-card-border/60 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-petroleum font-bold uppercase tracking-wide">Tangente</span>
+<span class="material-symbols-outlined text-[18px] text-petroleum">show_chart</span>
+</div>
+<p class="font-headline-md text-headline-md text-graphite font-bold">Razão Sen/Cos</p>
+<p class="font-body-sm text-body-sm text-graphite-muted">Positiva onde os sinais coincidem: 1º e 3º quadrantes (+ / + e − / −).</p>
+</div>
+</div>
+<!-- Clean Quadrant Summary Table -->
+<div class="flex flex-col gap-2 mt-2">
+<h3 class="font-label-md text-label-md text-graphite font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-petroleum-light">grid_view</span>
+              Tabela Síntese: Comportamento dos Sinais por Quadrante
+            </h3>
+<div class="overflow-x-auto rounded-xl border border-card-border bg-soft-green-light/40 p-1">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="text-graphite-muted font-label-sm text-label-sm bg-soft-green/60">
+<th class="py-2.5 px-4 rounded-l-lg">Quadrante</th>
+<th class="py-2.5 px-4">Intervalo Angular</th>
+<th class="py-2.5 px-4">Seno (Y)</th>
+<th class="py-2.5 px-4">Cosseno (X)</th>
+<th class="py-2.5 px-4">Tangente</th>
+<th class="py-2.5 px-4 rounded-r-lg">Fórmula de Redução</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-card-border text-graphite">
+<tr class="hover:bg-white transition-colors">
+<td class="py-3 px-4 font-semibold text-petroleum">1º Quadrante</td>
+<td class="py-3 px-4 text-graphite-muted">0° a 90° (0 a π/2)</td>
+<td class="py-3 px-4 font-semibold text-petroleum">+ (positivo)</td>
+<td class="py-3 px-4 font-semibold text-petroleum">+ (positivo)</td>
+<td class="py-3 px-4 font-semibold text-petroleum">+ (positivo)</td>
+<td class="py-3 px-4 font-mono text-[12px] text-graphite-muted">x (referência)</td>
+</tr>
+<tr class="hover:bg-white transition-colors">
+<td class="py-3 px-4 font-semibold text-petroleum">2º Quadrante</td>
+<td class="py-3 px-4 text-graphite-muted">90° a 180° (π/2 a π)</td>
+<td class="py-3 px-4 font-semibold text-petroleum">+ (positivo)</td>
+<td class="py-3 px-4 font-semibold text-error">− (negativo)</td>
+<td class="py-3 px-4 font-semibold text-error">− (negativo)</td>
+<td class="py-3 px-4 font-mono text-[12px] text-graphite-muted">180° − x</td>
+</tr>
+<tr class="hover:bg-white transition-colors">
+<td class="py-3 px-4 font-semibold text-petroleum">3º Quadrante</td>
+<td class="py-3 px-4 text-graphite-muted">180° a 270° (π a 3π/2)</td>
+<td class="py-3 px-4 font-semibold text-error">− (negativo)</td>
+<td class="py-3 px-4 font-semibold text-error">− (negativo)</td>
+<td class="py-3 px-4 font-semibold text-petroleum">+ (positivo)</td>
+<td class="py-3 px-4 font-mono text-[12px] text-graphite-muted">x − 180°</td>
+</tr>
+<tr class="hover:bg-white transition-colors">
+<td class="py-3 px-4 font-semibold text-petroleum">4º Quadrante</td>
+<td class="py-3 px-4 text-graphite-muted">270° a 360° (3π/2 a 2π)</td>
+<td class="py-3 px-4 font-semibold text-error">− (negativo)</td>
+<td class="py-3 px-4 font-semibold text-petroleum">+ (positivo)</td>
+<td class="py-3 px-4 font-semibold text-error">− (negativo)</td>
+<td class="py-3 px-4 font-mono text-[12px] text-graphite-muted">360° − x</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- TRI Algorithm Cognitive Callout -->
+<div class="p-4 rounded-xl bg-soft-green/70 border border-soft-green flex items-start gap-3 mt-1">
+<span class="material-symbols-outlined text-[24px] text-petroleum mt-0.5">psychology</span>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-petroleum font-bold uppercase tracking-wider">Insight da Matriz de Referência TRI</span>
+<p class="font-body-md text-body-md text-graphite">
+                Identificar o quadrante e fixar o sinal <span class="font-semibold text-petroleum">antes de calcular o valor numérico</span> reduz erros por distração em 38% dos estudantes em questões médias de geometria e ondas no ENEM.
+              </p>
+</div>
+</div>
+</div>
+<!-- Explicação Ativa -->
+<div class="p-space-lg rounded-xl bg-white border border-card-border shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-petroleum text-[22px]">edit_note</span>
+<h2 class="font-headline-md text-headline-md text-graphite font-semibold">Explicação Ativa</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-soft-green text-petroleum font-label-sm text-label-sm font-semibold">Compreensão Conceitual</span>
+</div>
+<div class="p-4 rounded-xl bg-soft-green-light border border-card-border/60 flex flex-col gap-3">
+<p class="font-body-md text-body-md text-graphite font-medium leading-relaxed">Explique com suas próprias palavras por que, ao reduzir um arco de 210° ao 1º quadrante, o valor numérico do seno se mantém igual ao de 30°, mas o sinal muda para negativo.</p>
+<div class="relative">
+<textarea class="w-full min-h-[120px] p-3.5 rounded-xl bg-white text-graphite font-body-md text-body-md placeholder:text-graphite-muted/60 focus:outline-none focus:ring-1 focus:ring-petroleum border border-card-border shadow-sm resize-y" placeholder="Digite sua explicação aqui, sem consultar pistas..." rows="4"></textarea>
+<div class="flex justify-end mt-1.5">
+<span class="font-label-sm text-label-sm text-graphite-muted">0 / 500 caracteres</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+<p class="font-body-sm text-body-sm text-graphite-muted">Sem ajuda ou pistas durante a resposta. A avaliação verifica sua compreensão do conceito.</p>
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-petroleum text-white hover:bg-petroleum-light transition-all font-label-md text-label-md font-semibold shadow-sm shrink-0" type="button">
+<span>Enviar Explicação</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Mini Exercício de Fixação Imediata -->
+<div class="p-space-lg rounded-xl bg-white border border-card-border shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-petroleum text-[22px]">assignment_turned_in</span>
+<h2 class="font-headline-md text-headline-md text-graphite font-semibold">Exercício de Fixação Imediata</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-soft-green text-petroleum font-label-sm text-label-sm font-semibold">
+              Questão 1 de 4
+            </span>
+</div>
+<div class="p-4 rounded-xl bg-soft-green-light border border-card-border/60 flex flex-col gap-3">
+<p class="font-body-md text-body-md text-graphite font-medium leading-relaxed">
+              Considere o arco trigonométrico de <span class="font-bold text-petroleum">θ = 210°</span>. Aplicando o método de redução ao primeiro quadrante e a análise de sinais, qual é o valor exato de <span class="font-mono bg-soft-green px-1.5 py-0.5 rounded text-graphite font-semibold">sen(210°)</span>?
+            </p>
+<!-- Interactive Alternatives Form -->
+<div class="flex flex-col gap-2 pt-1" id="quiz-options-group">
+<label class="flex items-center gap-3 p-3 rounded-lg bg-white border border-card-border hover:bg-soft-green-light/80 transition-all cursor-pointer">
+<input class="w-4 h-4 text-petroleum accent-petroleum" name="quiz_opt" type="radio" value="A"/>
+<span class="font-label-sm text-label-sm font-bold text-graphite-muted">A)</span>
+<span class="font-body-md text-body-md text-graphite">1/2</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg bg-white border border-card-border hover:bg-soft-green-light/80 transition-all cursor-pointer">
+<input class="w-4 h-4 text-petroleum accent-petroleum" name="quiz_opt" type="radio" value="B"/>
+<span class="font-label-sm text-label-sm font-bold text-graphite-muted">B)</span>
+<span class="font-body-md text-body-md text-graphite">−1/2</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg bg-white border border-card-border hover:bg-soft-green-light/80 transition-all cursor-pointer">
+<input class="w-4 h-4 text-petroleum accent-petroleum" name="quiz_opt" type="radio" value="C"/>
+<span class="font-label-sm text-label-sm font-bold text-graphite-muted">C)</span>
+<span class="font-body-md text-body-md text-graphite">−√3/2</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg bg-white border border-card-border hover:bg-soft-green-light/80 transition-all cursor-pointer">
+<input class="w-4 h-4 text-petroleum accent-petroleum" name="quiz_opt" type="radio" value="D"/>
+<span class="font-label-sm text-label-sm font-bold text-graphite-muted">D)</span>
+<span class="font-body-md text-body-md text-graphite">√3/2</span>
+</label>
+</div>
+<!-- Quiz Action & Feedback -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-petroleum text-white hover:bg-petroleum-light transition-all font-label-md text-label-md font-semibold shadow-sm" onclick="checkQuizAnswer()" type="button">
+<span>Verificar Resposta</span>
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</button>
+<div class="hidden items-center gap-2 text-label-md font-label-md text-petroleum font-medium" id="quiz-feedback">
+<span class="material-symbols-outlined text-[20px] text-petroleum">check_circle</span>
+<span>Excelente! 210° está no 3º quadrante (seno negativo) e equivale a 210° − 180° = 30°. Portanto, −sen(30°) = −1/2.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Module Syllabus & Auxiliary Resources (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Module Drawer / Syllabus Overview Card -->
+<div class="p-space-lg rounded-xl bg-white border border-card-border shadow-sm flex flex-col gap-space-md">
+<!-- Header & Progress Ratio -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-graphite-muted font-semibold">Trilha Curricular</span>
+<span class="px-2 py-0.5 rounded bg-soft-green text-petroleum font-label-sm text-[11px] font-bold">57% Concluído</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-graphite font-bold leading-tight">
+            Conteúdo do Módulo 2: Ciclo Trigonométrico
+          </h2>
+<!-- Progress Bar -->
+<div class="w-full h-2 rounded-full bg-soft-green-light overflow-hidden mt-1">
+<div class="h-full bg-petroleum rounded-full transition-all duration-500" style="width: 57%;"></div>
+</div>
+<p class="font-label-sm text-label-sm text-graphite-muted">4 de 7 conteúdos concluídos</p>
+</div>
+<!-- Lessons Sequence List -->
+<div class="flex flex-col gap-1.5 pt-1">
+<!-- Aula 1: Completed -->
+<a class="p-3 rounded-xl bg-warm-offwhite hover:bg-soft-green-light transition-all flex items-center justify-between group border border-transparent hover:border-card-border" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-7 h-7 rounded-full bg-soft-green text-petroleum flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-graphite font-medium truncate">1. Radianos e Conversão de Graus</span>
+<span class="font-body-sm text-body-sm text-graphite-muted">14 min</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</a>
+<!-- Aula 2: Completed -->
+<a class="p-3 rounded-xl bg-warm-offwhite hover:bg-soft-green-light transition-all flex items-center justify-between group border border-transparent hover:border-card-border" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-7 h-7 rounded-full bg-soft-green text-petroleum flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-graphite font-medium truncate">2. Definição do Ciclo e Eixos</span>
+<span class="font-body-sm text-body-sm text-graphite-muted">16 min</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</a>
+<!-- Aula 3: Current / Active (Special Highlight) -->
+<div class="p-3.5 rounded-xl bg-soft-green border border-petroleum/20 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-7 h-7 rounded-full bg-petroleum text-white flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</span>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-graphite font-bold truncate">3. Redução ao 1º Quadrante</span>
+<span class="px-2 py-0.2 rounded-full bg-petroleum text-white font-label-sm text-[10px] uppercase font-bold shrink-0">Agora</span>
+</div>
+<span class="font-body-sm text-body-sm text-petroleum font-medium">18 min • Em andamento</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-petroleum">graphic_eq</span>
+</div>
+<!-- Aula 4: Available -->
+<a class="p-3 rounded-xl bg-warm-offwhite hover:bg-soft-green-light transition-all flex items-center justify-between group border border-transparent hover:border-card-border" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-7 h-7 rounded-full bg-soft-green text-petroleum flex items-center justify-center shrink-0 font-label-sm font-bold">
+                4
+              </span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-graphite font-medium truncate">4. Arcos Notáveis nos 4 Quadrantes</span>
+<span class="font-body-sm text-body-sm text-graphite-muted">22 min</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-petroleum transition-colors">play_circle</span>
+</a>
+<!-- Aula 5: Locked -->
+<div class="p-3 rounded-xl bg-warm-offwhite/50 opacity-60 flex items-center justify-between cursor-not-allowed border border-card-border/40">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-7 h-7 rounded-full bg-card-border text-graphite-muted flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-graphite font-medium truncate">5. Linhas Trigonométricas Auxiliares</span>
+<span class="font-body-sm text-body-sm text-graphite-muted">15 min</span>
+</div>
+</div>
+<span class="font-label-sm text-[10px] text-graphite-muted uppercase font-semibold">Bloqueada</span>
+</div>
+<!-- Aula 6: Locked -->
+<div class="p-3 rounded-xl bg-warm-offwhite/50 opacity-60 flex items-center justify-between cursor-not-allowed border border-card-border/40">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-7 h-7 rounded-full bg-card-border text-graphite-muted flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-graphite font-medium truncate">6. Resolução de Questões Modelo ENEM</span>
+<span class="font-body-sm text-body-sm text-graphite-muted">25 min</span>
+</div>
+</div>
+<span class="font-label-sm text-[10px] text-graphite-muted uppercase font-semibold">Bloqueada</span>
+</div>
+<!-- Module Quiz / Evaluation -->
+<div class="p-3 rounded-xl bg-warm-offwhite/50 opacity-60 flex items-center justify-between cursor-not-allowed border border-card-border/40">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-7 h-7 rounded-full bg-card-border text-graphite-muted flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">stars</span>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-graphite font-medium truncate">Quiz Avaliativo do Módulo 2</span>
+<span class="font-body-sm text-body-sm text-graphite-muted">10 Questões TRI</span>
+</div>
+</div>
+<span class="font-label-sm text-[10px] text-graphite-muted uppercase font-semibold">Bloqueada</span>
+</div>
+</div>
+</div>
+<!-- Material de Apoio da Aula -->
+<div class="p-space-lg rounded-xl bg-white border border-card-border shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-petroleum text-[22px]">download</span>
+<h3 class="font-headline-sm text-headline-sm text-graphite font-bold">Material de Apoio</h3>
+</div>
+<span class="font-label-sm text-label-sm text-graphite-muted">PDF &amp; Exercícios</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Download Card 1 -->
+<a class="p-3 rounded-xl bg-warm-offwhite hover:bg-soft-green-light transition-all flex items-center justify-between group border border-transparent hover:border-card-border" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-soft-green flex items-center justify-center text-petroleum shrink-0">
+<span class="material-symbols-outlined text-[22px]">picture_as_pdf</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-graphite font-medium truncate">Resumo Esquematizado - Redução</span>
+<span class="font-body-sm text-body-sm text-graphite-muted">PDF • 1.2 MB</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-outline group-hover:text-petroleum transition-colors">download</span>
+</a>
+<!-- Interactive Practice Link -->
+<a class="p-3 rounded-xl bg-warm-offwhite hover:bg-soft-green-light transition-all flex items-center justify-between group border border-transparent hover:border-card-border" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-soft-green flex items-center justify-center text-petroleum shrink-0">
+<span class="material-symbols-outlined text-[22px]">format_list_bulleted</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-graphite font-medium truncate">Caderno de Exercícios TRI</span>
+<span class="font-body-sm text-body-sm text-graphite-muted">Banco com 28 itens calibrados</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-outline group-hover:text-petroleum transition-colors">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Professor & Mentorship Quick Card -->
+<div class="p-space-lg rounded-xl bg-white border border-card-border shadow-sm flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-soft-green flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-petroleum text-[28px]">account_circle</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-md text-label-md text-graphite font-bold">Dúvida nesta aula?</span>
+<span class="font-body-sm text-body-sm text-graphite-muted">Abra um chamado no Plantão 24h</span>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-soft-green text-petroleum hover:bg-soft-green-light font-label-md text-label-md font-semibold transition-colors border border-petroleum/10" type="button">
+          Perguntar
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function toggleLessonComplete() {
+    const btn = document.getElementById('toggle-complete-btn');
+    const text = document.getElementById('complete-text');
+    const icon = document.getElementById('complete-icon');
+
+    if (text.innerText === 'Marcar como Concluída') {
+      text.innerText = 'Aula Concluída';
+      btn.classList.remove('bg-white', 'text-petroleum');
+      btn.classList.add('bg-petroleum', 'text-white');
+      icon.innerText = 'task_alt';
+      icon.classList.remove('text-petroleum');
+      icon.classList.add('text-white');
+    } else {
+      text.innerText = 'Marcar como Concluída';
+      btn.classList.remove('bg-petroleum', 'text-white');
+      btn.classList.add('bg-white', 'text-petroleum');
+      icon.innerText = 'check_circle';
+      icon.classList.remove('text-white');
+      icon.classList.add('text-petroleum');
+    }
+  }
+
+  function switchTab(tabId) {
+    const tabs = ['resumo', 'formulas', 'exercicios', 'anotacoes'];
+    tabs.forEach(t => {
+      const btn = document.getElementById('tab-btn-' + t);
+      if (btn) {
+        if (t === tabId) {
+          btn.className = 'px-4 py-2 rounded-full font-label-md text-label-md transition-all bg-petroleum text-white font-semibold shadow-sm';
+        } else {
+          btn.className = 'px-4 py-2 rounded-full font-label-md text-label-md transition-all bg-white border border-card-border text-graphite-muted hover:bg-soft-green-light hover:text-graphite';
+        }
+      }
+    });
+  }
+
+  function checkQuizAnswer() {
+    const feedback = document.getElementById('quiz-feedback');
+    if (feedback) {
+      feedback.classList.remove('hidden');
+      feedback.classList.add('flex');
+    }
+  }
+</script></main></div></body></html>

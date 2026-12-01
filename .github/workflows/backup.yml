@@ -1,0 +1,31 @@
+name: Backup do banco
+on:
+  schedule:
+    - cron: "0 6 */3 * *" # a cada 3 dias (13.5)
+  workflow_dispatch:
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    environment: producao
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client gnupg awscli
+      - name: Configura perfil de armazenamento externo
+        run: |
+          aws configure set aws_access_key_id "${{ secrets.BACKUP_ACCESS_KEY }}" --profile nexo-backup
+          aws configure set aws_secret_access_key "${{ secrets.BACKUP_SECRET_KEY }}" --profile nexo-backup
+      - run: bash scripts/ops/backup.sh
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          BACKUP_BUCKET: ${{ secrets.BACKUP_BUCKET }}
+          BACKUP_ENDPOINT: ${{ secrets.BACKUP_ENDPOINT }}
+      - name: Alerta de falha
+        if: failure()
+        run: echo "::error::Backup falhou — verificar imediatamente (12.7)"
+  manutencao:
+    runs-on: ubuntu-latest
+    environment: producao
+    steps:
+      - name: Expira tolerâncias e cancelamentos de assinatura
+        run: curl -fsS -X POST -H "authorization: Bearer ${{ secrets.SESSION_SECRET }}" "${{ secrets.APP_URL }}/api/cron/manutencao"

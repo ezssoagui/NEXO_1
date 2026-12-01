@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "sidebar-bg": "#395b51",
+          "sidebar-surface": "#2d4a42",
+          "sidebar-active": "#4a7064",
+          "sidebar-text": "#e0ebe7",
+          "sidebar-muted": "#96b4ab",
+          "tertiary-fixed-dim": "#7ed8ab",
+          "tertiary-fixed": "#9af5c6",
+          "error-container": "#ffdad6",
+          "inverse-surface": "#303030",
+          "surface-container": "#f0eded",
+          "on-tertiary-fixed-variant": "#005236",
+          "on-primary-fixed-variant": "#4f4800",
+          "surface-container-lowest": "#ffffff",
+          "inverse-on-surface": "#f3f0f0",
+          "surface-bright": "#fbf9f8",
+          "surface-variant": "#e4e2e1",
+          "on-secondary-fixed": "#002019",
+          "on-secondary-fixed-variant": "#2b4d44",
+          "surface-container-high": "#eae8e7",
+          "secondary-fixed-dim": "#aacec2",
+          "primary-container": "#f0de3a",
+          "error": "#ba1a1a",
+          "inverse-primary": "#dac922",
+          "surface": "#f8f6f4",
+          "primary-fixed": "#f7e541",
+          "surface-container-low": "#f3f0ee",
+          "tertiary-container": "#93eebf",
+          "on-error": "#ffffff",
+          "on-secondary-container": "#496b61",
+          "primary-fixed-dim": "#dac922",
+          "on-tertiary-fixed": "#002113",
+          "secondary": "#43655b",
+          "secondary-container": "#c5ebde",
+          "outline": "#7c7761",
+          "on-error-container": "#93000a",
+          "primary": "#3d6156",
+          "background": "#f8f6f4",
+          "surface-tint": "#43655b",
+          "on-tertiary-container": "#006e4a",
+          "surface-dim": "#dcd9d9",
+          "on-background": "#1b1c1c",
+          "on-surface": "#1b1c1c",
+          "on-tertiary": "#ffffff",
+          "surface-container-highest": "#e4e2e1",
+          "tertiary": "#006c48",
+          "on-primary-fixed": "#1f1c00",
+          "outline-variant": "#e2dedb",
+          "on-surface-variant": "#575653",
+          "on-primary": "#ffffff",
+          "on-primary-container": "#6a6100",
+          "secondary-fixed": "#c5ebde",
+          "on-secondary": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "space-xl": "2.5rem",
+          "space-md": "1rem",
+          "gutter": "1.25rem",
+          "margin": "1rem",
+          "margin-desktop": "2.5rem",
+          "gutter-desktop": "2rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "label-lg": ["Hanken Grotesk", "sans-serif"],
+          "display-lg": ["Epilogue", "sans-serif"],
+          "stat-counter": ["Epilogue", "sans-serif"],
+          "body-sm": ["Hanken Grotesk", "sans-serif"],
+          "headline-lg": ["Epilogue", "sans-serif"],
+          "headline-sm": ["Epilogue", "sans-serif"],
+          "body-lg": ["Hanken Grotesk", "sans-serif"],
+          "label-md": ["Hanken Grotesk", "sans-serif"],
+          "body-md": ["Hanken Grotesk", "sans-serif"],
+          "headline-md": ["Epilogue", "sans-serif"],
+          "headline-xl": ["Epilogue", "sans-serif"]
+        },
+        "fontSize": {
+          "label-sm": ["0.75rem", { "lineHeight": "1rem", "fontWeight": "600" }],
+          "label-md": ["0.8125rem", { "lineHeight": "1.125rem", "fontWeight": "600" }],
+          "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "600" }],
+          "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+          "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+          "body-lg": ["1.0625rem", { "lineHeight": "1.625rem", "fontWeight": "400" }],
+          "headline-sm": ["1.125rem", { "lineHeight": "1.5rem", "fontWeight": "700" }],
+          "headline-md": ["1.375rem", { "lineHeight": "1.875rem", "fontWeight": "700" }],
+          "headline-lg": ["1.75rem", { "lineHeight": "2.25rem", "fontWeight": "800" }],
+          "headline-xl": ["2.25rem", { "lineHeight": "2.75rem", "fontWeight": "800" }]
+        }
+      }
+    }
+  };
+</script></head><body class="bg-[#f8f6f4] font-body-md text-on-surface min-h-screen antialiased"><aside class="fixed left-0 top-0 h-full w-60 bg-[#395b51] text-[#e0ebe7] z-50 flex flex-col justify-between py-5 border-r border-[#304e45] shadow-lg"><div class="flex flex-col"><div class="px-5 flex items-center justify-between mb-6"><a class="flex items-center gap-0.5 tracking-tight font-headline-lg text-2xl font-bold text-white select-none" href="#">nexo<span class="text-[#f0de3a] text-3xl leading-none font-bold">.</span></a><button class="p-1 rounded-lg text-[#96b4ab] hover:text-white hover:bg-white/10 transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">first_page</span></button></div><nav class="flex flex-col gap-1 px-3"><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-[#c2d7d0] hover:bg-white/10 hover:text-white transition-all" data-path="inicio" href="#"><span class="material-symbols-outlined text-[20px]">home</span><span>Início</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-label-md text-label-md bg-[#4c7366] text-white font-semibold shadow-inner transition-all" data-path="estudar" href="#"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &quot;FILL&quot; 1;">menu_book</span><span>Estudar</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-[#c2d7d0] hover:bg-white/10 hover:text-white transition-all" data-path="questoes" href="#"><span class="material-symbols-outlined text-[20px]">task_alt</span><span>Questões</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-[#c2d7d0] hover:bg-white/10 hover:text-white transition-all" data-path="simulados" href="#"><span class="material-symbols-outlined text-[20px]">timer</span><span>Simulados</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-[#c2d7d0] hover:bg-white/10 hover:text-white transition-all" data-path="redacao" href="#"><span class="material-symbols-outlined text-[20px]">edit_note</span><span>Redação</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-[#c2d7d0] hover:bg-white/10 hover:text-white transition-all" data-path="desempenho" href="#"><span class="material-symbols-outlined text-[20px]">trending_up</span><span>Desempenho</span></a></nav></div><div class="flex flex-col gap-3 px-3 pt-4 border-t border-white/10"><!-- Card ENEM Countdown --><div class="mx-1 p-3 rounded-xl bg-[#2d4a42] border border-[#446a5e] flex flex-col gap-1.5"><div class="flex items-center justify-between text-xs text-[#96b4ab] font-medium"><span>ENEM 2024</span><span class="text-white font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#f0de3a] animate-pulse"></span>Faltam 42d</span></div><div class="w-full bg-[#1e342e] h-1.5 rounded-full overflow-hidden"><div class="bg-[#f0de3a] h-full rounded-full" style="width: 78%;"></div></div></div><nav class="flex flex-col gap-1"><a class="flex items-center gap-3 px-3.5 py-2 rounded-xl font-label-md text-label-md text-[#c2d7d0] hover:bg-white/10 hover:text-white transition-all" data-path="perfil" href="#"><span class="material-symbols-outlined text-[20px]">account_circle</span><span>Perfil</span></a><a class="flex items-center gap-3 px-3.5 py-2 rounded-xl font-label-md text-label-md text-[#c2d7d0] hover:bg-white/10 hover:text-white transition-all" data-path="configuracoes" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Configurações</span></a></nav></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-[#f8f6f4]/95 backdrop-blur-md border-b border-[#eae6e2] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant"><span class="text-on-surface font-semibold">Estudar</span><span class="material-symbols-outlined text-[16px] text-outline/60">chevron_right</span><span class="text-on-surface-variant">Trilhas &amp; Conteúdos</span></div><div class="flex items-center gap-4"><div class="relative flex items-center w-80 bg-white border border-[#e2dedb] rounded-full px-4 py-1.5 shadow-sm"><span class="material-symbols-outlined text-[18px] text-[#7c7761] mr-2">search</span><input class="w-full bg-transparent border-0 font-body-sm text-body-sm text-on-surface placeholder:text-neutral-400 focus:outline-none" placeholder="Buscar conteúdo..." type="text"></div><button class="w-9 h-9 rounded-full flex items-center justify-center text-[#575653] hover:text-[#1b1c1c] hover:bg-black/5 transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button class="w-9 h-9 rounded-full flex items-center justify-center text-[#575653] hover:text-[#1b1c1c] hover:bg-black/5 transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">dark_mode</span></button><div class="w-9 h-9 rounded-full bg-[#395b51] text-white flex items-center justify-center font-semibold text-sm shadow-sm ring-2 ring-white"><span>GM</span></div></div></header><main class="relative pt-16 bg-[#f8f6f4] min-h-screen px-8 py-8"><div class="flex flex-col w-full gap-7 max-w-7xl mx-auto">
+<!-- Cabeçalho / Breadcrumb -->
+<section class="flex flex-col gap-2">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors font-medium" href="#">Estudar</a>
+<span class="material-symbols-outlined text-[16px] text-[#7c7761]">chevron_right</span>
+<a class="hover:text-primary transition-colors font-medium" href="#">Matemática</a>
+<span class="material-symbols-outlined text-[16px] text-[#7c7761]">chevron_right</span>
+<span class="text-on-surface font-semibold">Trigonometria</span>
+</nav>
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e8f2ee] border border-[#cbe3da] text-[#2c5347] font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#395b51]"></span>
+          Matemática • Alta Incidência ENEM
+        </span>
+</div>
+</div>
+<div class="flex flex-col gap-1 mt-1">
+<h1 class="font-headline-xl text-3xl md:text-4xl font-extrabold text-[#1b1c1c] tracking-tight">Trigonometria</h1>
+<p class="font-body-lg text-body-lg text-[#575653] max-w-2xl">
+        Do triângulo retângulo às funções periódicas, com foco em modelagem e resolução de problemas do ENEM.
+      </p>
+</div>
+</section>
+<!-- Grid Principal: 8 Colunas Conteúdo + 4 Colunas Lateral -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Coluna Esquerda (8 colunas) -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Card Hero em Destaque -->
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#304e45] via-[#395b51] to-[#253f38] p-6 md:p-8 text-white shadow-md border border-[#446c60]">
+<!-- Elementos decorativos sutis -->
+<div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-[#f0de3a]/10 blur-3xl pointer-events-none"></div>
+<div class="absolute right-12 bottom-0 w-36 h-36 rounded-full bg-white/5 pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-6">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white font-label-sm text-label-sm font-medium border border-white/10">
+<span class="material-symbols-outlined text-[15px] text-[#f0de3a]" style="font-variation-settings: &quot;FILL&quot; 1;">play_circle</span>
+              Módulo 2 de 4 • Em andamento
+            </span>
+<span class="font-label-sm text-label-sm text-[#d4e5df]">Continuar de onde parou</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<h2 class="font-headline-lg text-2xl md:text-3xl font-extrabold text-white tracking-tight">Ciclo Trigonométrico &amp; Arcos Notáveis</h2>
+<p class="font-body-md text-body-md text-[#dbe8e3] flex flex-wrap items-center gap-x-2 gap-y-1">
+<span class="font-semibold text-white">Próxima aula:</span>
+<span class="italic text-[#f4f7f6]">Redução ao 1º Quadrante e Simetrias</span>
+<span class="text-white/50">•</span>
+<span>12 min • 6 exercícios comentados</span>
+</p>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pt-1">
+<div class="flex-1 max-w-md flex flex-col gap-2">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-white/90">
+<span>4 de 7 aulas concluídas</span>
+<span class="font-semibold text-[#f0de3a]">57% concluído</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-black/25 overflow-hidden p-0.5">
+<div class="h-full rounded-full bg-[#f0de3a] transition-all duration-500 shadow-sm" style="width: 57%;"></div>
+</div>
+</div>
+<button class="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-[#2a473f] font-label-md text-label-md font-bold shadow-md hover:bg-[#fbf9f8] hover:shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer shrink-0" type="button">
+<span>Continuar aula</span>
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Módulos da Trilha de Trigonometria -->
+<section class="flex flex-col gap-3.5">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-xl font-bold text-on-surface">Módulos da Trilha</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">4 módulos • 24 aulas totais</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Módulo 1: Concluído -->
+<div class="group bg-white rounded-xl p-5 border border-[#e8e4e0] shadow-sm hover:border-[#395b51]/40 hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-start gap-4 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-[#e8f2ee] text-[#395b51] flex items-center justify-center shrink-0 border border-[#cfe2db]">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-sm text-label-sm text-[#2a5044] bg-[#e8f2ee] border border-[#cbe3da] px-2.5 py-0.5 rounded-full font-semibold">Concluído • 100%</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Módulo 1: Trigonometria no Triângulo Retângulo</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Razões trigonométricas (seno, cosseno, tangente) e ângulos notáveis (30°, 45°, 60°).
+                </p>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#f3f0ee] text-[#395b51] font-label-md text-label-md font-semibold hover:bg-[#e8e4e0] transition-colors shrink-0 cursor-pointer border border-[#ded9d4]" type="button">
+<span>Revisar</span>
+</button>
+</div>
+<!-- Módulo 2: Em andamento -->
+<div class="group bg-white rounded-xl p-5 border-2 border-[#395b51] shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-start gap-4 min-w-0 flex-1">
+<div class="w-11 h-11 rounded-xl bg-[#395b51] text-white flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">donut_large</span>
+</div>
+<div class="flex flex-col gap-1.5 min-w-0 flex-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-sm text-label-sm text-white bg-[#395b51] px-2.5 py-0.5 rounded-full font-semibold">Em andamento • 57%</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Módulo 2: Ciclo Trigonométrico &amp; Arcos</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Radianos, quadrantes, redução ao 1º quadrante e relações fundamentais.
+                </p>
+<div class="w-full max-w-xs h-1.5 rounded-full bg-[#e8e4e0] overflow-hidden mt-1">
+<div class="h-full rounded-full bg-[#395b51]" style="width: 57%;"></div>
+</div>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#395b51] text-white font-label-md text-label-md font-semibold hover:bg-[#2e4c43] transition-colors shadow-sm shrink-0 cursor-pointer" type="button">
+<span>Continuar</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Módulo 3: Disponível -->
+<div class="group bg-white rounded-xl p-5 border border-[#e8e4e0] shadow-sm hover:border-[#395b51]/40 hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-start gap-4 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-[#f3f0ee] text-[#43655b] flex items-center justify-center shrink-0 border border-[#ded9d4]">
+<span class="material-symbols-outlined text-[22px]">show_chart</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-sm text-label-sm text-[#575653] bg-[#f3f0ee] border border-[#e2dedb] px-2.5 py-0.5 rounded-full font-semibold">Disponível</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Módulo 3: Funções Trigonométricas</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Gráficos de seno e cosseno, período, amplitude e fenômenos periódicos.
+                </p>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#f3f0ee] text-[#395b51] font-label-md text-label-md font-semibold hover:bg-[#e8e4e0] transition-colors shrink-0 cursor-pointer border border-[#ded9d4]" type="button">
+<span>Iniciar</span>
+</button>
+</div>
+<!-- Módulo 4: Bloqueado / Próximo -->
+<div class="bg-white/70 rounded-xl p-5 border border-dashed border-[#dcd7d2] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-75">
+<div class="flex items-start gap-4 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-[#f3f0ee] text-[#8c8884] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">lock</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-sm text-label-sm text-[#7c7761] bg-[#f3f0ee] px-2.5 py-0.5 rounded-full font-semibold">Bloqueado / Próximo</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface-variant">Módulo 4: Lei dos Senos, Cossenos &amp; Aplicações</h4>
+<p class="font-body-sm text-body-sm text-outline">
+                  Resolução de triângulos quaisquer e problemas contextualizados.
+                </p>
+</div>
+</div>
+<span class="inline-flex items-center justify-center gap-1 px-4 py-1.5 rounded-full bg-[#f3f0ee] text-[#7c7761] font-label-md text-label-md shrink-0 select-none">
+<span class="material-symbols-outlined text-[16px]">lock_clock</span>
+<span>Em breve</span>
+</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Coluna Lateral Direita (4 colunas) — Gestão do Tópico -->
+<aside class="lg:col-span-4 flex flex-col gap-5">
+<!-- Seu Domínio em Trigonometria -->
+<div class="bg-white rounded-2xl p-5 border border-[#e8e4e0] shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-lg font-bold text-on-surface">Seu Domínio em Trigonometria</h3>
+<span class="material-symbols-outlined text-[20px] text-[#395b51]">insights</span>
+</div>
+<div class="flex items-center gap-5">
+<!-- Indicador circular 58% com cor do tema -->
+<div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+<svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+<circle class="text-[#ebe6e1]" cx="40" cy="40" fill="none" r="34" stroke="currentColor" stroke-width="7"></circle>
+<circle class="text-[#395b51] transition-all duration-700" cx="40" cy="40" fill="none" r="34" stroke="currentColor" stroke-dasharray="213.6" stroke-dashoffset="89.7" stroke-linecap="round" stroke-width="7"></circle>
+</svg>
+<span class="absolute font-headline-md text-xl font-bold text-on-surface">58%</span>
+</div>
+<div class="flex flex-col gap-1.5 min-w-0">
+<span class="font-label-md text-label-md font-bold text-on-surface">Nível Intermediário</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-[#2c5347] bg-[#e8f2ee] border border-[#cbe3da] px-2.5 py-1 rounded-full w-fit font-semibold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+              +42 pts
+            </span>
+</div>
+</div>
+</div>
+<!-- Revisão Espaçada -->
+<div class="bg-white rounded-2xl p-5 border border-[#e8e4e0] shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-lg font-bold text-on-surface">Revisão Espaçada</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-[#fced96] text-[#4f4800] font-label-sm text-label-sm font-bold">1 pendente hoje</span>
+</div>
+<div class="p-3.5 rounded-xl bg-[#f8f6f4] border border-[#e8e4e0] flex flex-col gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface">Ângulos Notáveis e Relações Fundamentais</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-[#7c7761]">schedule</span>
+            Último contato há 6 dias
+          </span>
+</div>
+<button class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#395b51] text-white font-label-md text-label-md font-semibold hover:bg-[#2e4c43] shadow-sm transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Iniciar revisão rápida (10 min)</span>
+</button>
+</div>
+<!-- Material de Apoio -->
+<div class="bg-white rounded-2xl p-5 border border-[#e8e4e0] shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-lg font-bold text-on-surface">Material de Apoio</h3>
+<span class="font-label-sm text-label-sm text-[#7c7761] font-medium">3 arquivos</span>
+</div>
+<div class="flex flex-col gap-1">
+<a class="group flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-[#f3f0ee] transition-colors" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-[#e8f2ee] text-[#395b51] flex items-center justify-center shrink-0 border border-[#cfe2db]">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface truncate group-hover:text-[#395b51] transition-colors">Tabela de Razões &amp; Ângulos Notáveis (PDF)</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-[#7c7761] group-hover:text-[#395b51] transition-colors shrink-0">download</span>
+</a>
+<a class="group flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-[#f3f0ee] transition-colors" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-[#e8f2ee] text-[#395b51] flex items-center justify-center shrink-0 border border-[#cfe2db]">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface truncate group-hover:text-[#395b51] transition-colors">Mapa Mental: Ciclo Trigonométrico</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-[#7c7761] group-hover:text-[#395b51] transition-colors shrink-0">open_in_new</span>
+</a>
+<a class="group flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-[#f3f0ee] transition-colors" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-[#e8f2ee] text-[#395b51] flex items-center justify-center shrink-0 border border-[#cfe2db]">
+<span class="material-symbols-outlined text-[18px]">quiz</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface truncate group-hover:text-[#395b51] transition-colors">Lista de 15 Questões ENEM Comentadas</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-[#7c7761] group-hover:text-[#395b51] transition-colors shrink-0">arrow_forward</span>
+</a>
+</div>
+</div>
+</aside>
+</div>
+</div></main></div></body></html>

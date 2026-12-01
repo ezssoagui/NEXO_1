@@ -1,0 +1,2 @@
+# Referências visuais locais
+Os dois PNGs são propostas anteriores de dashboard, não especificações definitivas. Use apenas como inspiração para hierarquia, tipografia e identidade. A navegação, indicadores, quantidade de cartões, sessões e mapa devem obedecer ao Documento Mestre mais recente. O mapa deve ter recipientes líquidos para percentual curricular consolidado, não apenas barras. Não reproduza nomes, avatares ou números ilustrativos como dados reais. Mantenha os arquivos fora do Git e do produto público.

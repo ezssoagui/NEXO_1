@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-variant": "#dce5de", "inverse-surface": "#2a322e", "surface-bright": "#f3fbf5", "tertiary": "#6c5e00", "on-secondary-fixed-variant": "#2b4d42", "on-tertiary-fixed-variant": "#514700", "tertiary-fixed-dim": "#dcc752", "surface-container-highest": "#dce5de", "on-background": "#151d19", "on-surface-variant": "#414846", "on-error-container": "#93000a", "on-secondary": "#ffffff", "error": "#ba1a1a", "inverse-primary": "#abcec2", "tertiary-container": "#c0ac3a", "outline": "#717975", "on-primary-fixed-variant": "#2d4d44", "on-error": "#ffffff", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#211b00", "primary-container": "#395950", "secondary-fixed-dim": "#a9cfc0", "primary-fixed": "#c7eade", "background": "#f3fbf5", "on-tertiary-container": "#494000", "surface-dim": "#d3dcd6", "surface-tint": "#44655b", "on-surface": "#151d19", "outline-variant": "#c1c8c4", "surface-container": "#e7f0e9", "on-secondary-fixed": "#002018", "on-tertiary": "#ffffff", "surface-container-high": "#e2eae4", "on-secondary-container": "#476a5e", "on-primary-container": "#abcec3", "primary-fixed-dim": "#abcec2", "on-primary": "#ffffff", "primary": "#224239", "surface": "#f3fbf5", "on-primary-fixed": "#002019", "secondary-container": "#c2e8d9", "secondary-fixed": "#c5ebdc", "surface-container-low": "#edf6ef", "secondary": "#42655a", "inverse-on-surface": "#eaf3ec", "error-container": "#ffdad6", "tertiary-fixed": "#f9e36b" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "gutter": "1.5rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-xl": "2rem", "space-md": "1rem", "margin": "2rem", "margin-mobile": "1rem", "gutter-mobile": "1rem" }, "fontFamily": { "body-lg": [ "Inter" ], "body-sm": [ "Inter" ], "headline-lg-mobile": [ "Inter" ], "body-md": [ "Inter" ], "label-sm": [ "Inter" ], "label-md": [ "Inter" ], "label-lg": [ "Inter" ], "display-lg": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "headline-lg": [ "Inter" ], "display-md": [ "Inter" ] }, "fontSize": { "body-lg": [ "1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" } ], "body-sm": [ "0.875rem", { "lineHeight": "1.375rem", "fontWeight": "400" } ], "headline-lg-mobile": [ "1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "body-md": [ "1rem", { "lineHeight": "1.625rem", "fontWeight": "400" } ], "label-sm": [ "0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.03em", "fontWeight": "500" } ], "label-md": [ "0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "600" } ], "label-lg": [ "0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" } ], "display-lg": [ "3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "headline-md": [ "1.375rem", { "lineHeight": "1.75rem", "fontWeight": "600" } ], "headline-sm": [ "1.125rem", { "lineHeight": "1.5rem", "fontWeight": "600" } ], "headline-lg": [ "1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "display-md": [ "2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.015em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-64 bg-primary-container z-50 flex flex-col justify-between py-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-space-lg"><div class="px-space-lg flex items-center gap-space-xs"><span class="font-display-md text-display-md font-bold tracking-tight text-on-primary lowercase">nexo<span class="text-tertiary-fixed">.</span></span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-surface-container-highest text-on-surface font-label-lg text-label-lg rounded-lg"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="inicio" href="#"><span class="material-symbols-outlined text-[20px]">home</span><span>Início</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="estudar" href="#"><span class="material-symbols-outlined text-[20px]">menu_book</span><span>Estudar</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="questoes" href="#"><span class="material-symbols-outlined text-[20px]">quiz</span><span>Questões</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="simulados" href="#"><span class="material-symbols-outlined text-[20px]">assignment</span><span>Simulados</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="redacao" href="#"><span class="material-symbols-outlined text-[20px]">history_edu</span><span>Redação</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="desempenho" href="#"><span class="material-symbols-outlined text-[20px]">trending_up</span><span>Desempenho</span></a></nav></div><div class="flex flex-col gap-space-xs px-space-sm"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="perfil" href="#"><span class="material-symbols-outlined text-[20px]">account_circle</span><span>Perfil</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="configuracoes" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Configurações</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-sm text-on-surface-variant font-label-md text-label-md"><span class="hover:text-on-surface cursor-pointer transition-colors">Plataforma</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="text-on-surface font-label-lg text-label-lg">Simulados &amp; Questões</span></div><div class="flex items-center gap-space-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-sm text-on-surface-variant text-[18px]">search</span><input class="w-64 pl-9 pr-space-md py-space-xs bg-surface-container-lowest text-on-surface font-body-sm text-body-sm rounded-lg shadow-[0_1px_3px_rgba(32,40,36,0.04)] placeholder:text-outline focus:outline-none focus:bg-surface-bright transition-all" placeholder="Buscar conteúdos, questões..." type="text"/></div><button aria-label="Alternar modo escuro" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" type="button"><span class="material-symbols-outlined text-[20px]">dark_mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 w-full px-space-xl bg-surface min-h-screen"><div class="flex flex-col w-full pb-space-xl">
+<!-- Top Bar / Action Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md py-space-lg">
+<div class="flex flex-col gap-space-xs max-w-2xl">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<span class="inline-block w-2 h-2 rounded-full bg-primary-container"></span>
+        Matriz de Referência ENEM
+      </div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Banco de Questões</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Pratique com questões oficiais do ENEM organizadas por matriz curricular e nível de dificuldade.</p>
+</div>
+<div class="flex items-center gap-space-sm flex-shrink-0">
+<button class="group flex items-center gap-space-sm px-space-md py-space-sm bg-tertiary-fixed text-on-tertiary-fixed rounded-full shadow-sm hover:brightness-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-lg text-label-lg font-bold">Prática Adaptativa</span>
+</button>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" title="Caderno de Questões Salvas" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+<!-- Filtration Section (Clean, functional, high-density academic UI) -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl shadow-[0_1px_3px_rgba(32,40,36,0.04)] p-space-lg gap-space-md mb-space-lg">
+<!-- Search Bar & Results Counter -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-11 pr-space-md py-space-sm bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-bright transition-all" placeholder="Buscar por palavras-chave, ano, conceito ou trecho do enunciado..." type="text"/>
+</div>
+<div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant flex-shrink-0">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-bold text-on-surface">1.840</span> questões disponíveis
+      </div>
+</div>
+<!-- Filters Strip: Area Selector -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-space-xs text-nowrap">
+<button class="px-space-md py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary transition-all" type="button">
+        Todas as Áreas
+      </button>
+<button class="px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all" type="button">
+        Matemática e suas Tecnologias
+      </button>
+<button class="px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all" type="button">
+        Ciências da Natureza
+      </button>
+<button class="px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all" type="button">
+        Ciências Humanas
+      </button>
+<button class="px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all" type="button">
+        Linguagens e Códigos
+      </button>
+</div>
+<!-- Deep Filters Grid -->
+<div class="grid grid-cols-2 md:grid-cols-5 gap-space-sm pt-space-xs">
+<!-- Disciplina -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Disciplina</label>
+<select class="bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg px-space-sm py-space-xs focus:outline-none cursor-pointer">
+<option>Todas as disciplinas</option>
+<option>Biologia</option>
+<option>Física</option>
+<option>Química</option>
+<option>História</option>
+<option>Geografia</option>
+<option>Filosofia / Sociologia</option>
+</select>
+</div>
+<!-- Tópico Curricular -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Tópico</label>
+<select class="bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg px-space-sm py-space-xs focus:outline-none cursor-pointer">
+<option>Todos os tópicos</option>
+<option>Trigonometria &amp; Geometria</option>
+<option>Ecologia &amp; Biomas</option>
+<option>Termodinâmica</option>
+<option>Brasil República &amp; Império</option>
+<option>Funções e Gráficos</option>
+<option>Genética &amp; Evolução</option>
+</select>
+</div>
+<!-- Dificuldade TRI -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Dificuldade TRI</label>
+<select class="bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg px-space-sm py-space-xs focus:outline-none cursor-pointer">
+<option>Qualquer nível</option>
+<option>Fácil (&gt;70% acertos)</option>
+<option>Média (40% - 70%)</option>
+<option>Difícil (&lt;40% acertos)</option>
+</select>
+</div>
+<!-- Origem e Edição -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Origem / Edição</label>
+<select class="bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg px-space-sm py-space-xs focus:outline-none cursor-pointer">
+<option>Todas edições (2018–2024)</option>
+<option>ENEM 2024</option>
+<option>ENEM 2023</option>
+<option>ENEM 2022</option>
+<option>ENEM 2021</option>
+<option>ENEM PPL (Privação de Liberdade)</option>
+<option>Reaplicação / Digital</option>
+</select>
+</div>
+<!-- Status de Resolução -->
+<div class="flex flex-col gap-1 col-span-2 md:col-span-1">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Meu Status</label>
+<select class="bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg px-space-sm py-space-xs focus:outline-none cursor-pointer">
+<option>Todas as questões</option>
+<option>Não resolvidas</option>
+<option>Apenas erradas</option>
+<option>Apenas acertadas</option>
+</select>
+</div>
+</div>
+<!-- Active Filters & Shortcuts Row -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-1">Filtros aplicados:</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+          ENEM 2018–2024
+          <button class="hover:text-error transition-colors" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+          Não resolvidas
+          <button class="hover:text-error transition-colors" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<button class="font-label-sm text-label-sm text-primary hover:underline ml-space-xs" type="button">
+          Limpar filtros
+        </button>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_add</span>
+          Salvar este filtro
+        </button>
+</div>
+</div>
+</div>
+<!-- Questions List Feed -->
+<div class="flex flex-col gap-space-lg">
+<!-- Card 1: ENEM 2023 Matemática -->
+<article class="flex flex-col bg-surface-container-lowest rounded-xl shadow-[0_1px_3px_rgba(32,40,36,0.04)] p-space-lg gap-space-md">
+<!-- Card Top Metadata -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-high text-primary font-label-md text-label-md font-semibold">
+            ENEM 2023 Regular
+          </span>
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+            Matemática
+          </span>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+            Trigonometria &amp; Geometria Plana
+          </span>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+            Item #142
+          </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+            Média TRI
+          </span>
+<span class="text-outline text-label-sm">•</span>
+<span class="text-outline font-label-sm text-label-sm">Não respondida</span>
+<button class="text-outline hover:text-primary transition-colors" title="Salvar questão" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+</div>
+<!-- Enunciado -->
+<div class="flex flex-col gap-space-sm text-on-surface font-body-md text-body-md leading-relaxed">
+<p>
+          Um arquiteto projeta uma rampa de acesso para pedestres em um centro cultural, ligando a calçada plana a uma passarela elevada a uma altura vertical de <span class="font-semibold text-primary">3,0 metros</span>. O código de acessibilidade local estipula que a inclinação angular máxima permitida para rampas com extensão linear superior a 15 metros não pode exceder <span class="font-semibold text-primary">12°</span> em relação à horizontal.
+        </p>
+<p>
+          Considere para os cálculos: <span class="font-mono text-body-sm bg-surface-container-high px-1.5 py-0.5 rounded">sen(12°) ≈ 0,20</span>, <span class="font-mono text-body-sm bg-surface-container-high px-1.5 py-0.5 rounded">cos(12°) ≈ 0,98</span> e <span class="font-mono text-body-sm bg-surface-container-high px-1.5 py-0.5 rounded">tg(12°) ≈ 0,21</span>.
+        </p>
+<p class="font-semibold text-on-surface pt-space-xs">
+          O comprimento linear mínimo da rampa, em metros, para que o projeto atenda rigorosamente ao limite de inclinação máxima permitido é igual a:
+        </p>
+</div>
+<!-- Alternativas -->
+<div aria-label="Alternativas da questão 142" class="flex flex-col gap-space-xs pt-space-xs" role="radiogroup">
+<!-- Alternativa A -->
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q142" type="radio" value="A"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+            A
+          </span>
+<span class="font-body-md text-body-md text-on-surface">14,28</span>
+</label>
+<!-- Alternativa B (Selecionada para demonstração) -->
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-high cursor-pointer transition-colors">
+<input checked="" class="sr-only" name="q142" type="radio" value="B"/>
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center font-bold">
+            B
+          </span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">15,00</span>
+</label>
+<!-- Alternativa C -->
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q142" type="radio" value="C"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+            C
+          </span>
+<span class="font-body-md text-body-md text-on-surface">16,40</span>
+</label>
+<!-- Alternativa D -->
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q142" type="radio" value="D"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+            D
+          </span>
+<span class="font-body-md text-body-md text-on-surface">18,50</span>
+</label>
+<!-- Alternativa E -->
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q142" type="radio" value="E"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+            E
+          </span>
+<span class="font-body-md text-body-md text-on-surface">25,00</span>
+</label>
+</div>
+<!-- Card Action Footer -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-sm">
+<div class="flex items-center gap-space-md">
+<button class="px-space-lg py-space-sm bg-primary text-on-primary rounded-lg font-label-lg text-label-lg hover:bg-primary-container transition-all" type="button">
+            Responder
+          </button>
+<button class="flex items-center gap-space-xs text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+            Resolução comentada
+          </button>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">pie_chart</span>
+          Taxa de acerto global: <span class="font-bold text-on-surface">62%</span> (31.420 resoluções)
+        </div>
+</div>
+</article>
+<!-- Card 2: ENEM 2022 Biologia / Ecologia -->
+<article class="flex flex-col bg-surface-container-lowest rounded-xl shadow-[0_1px_3px_rgba(32,40,36,0.04)] p-space-lg gap-space-md">
+<!-- Card Top Metadata -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-high text-primary font-label-md text-label-md font-semibold">
+            ENEM 2022 PPL
+          </span>
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+            Biologia
+          </span>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+            Ecologia: Ciclos e Cadeias Tróficas
+          </span>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+            Item #98
+          </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center gap-1 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Fácil TRI
+          </span>
+<span class="text-outline text-label-sm">•</span>
+<span class="text-outline font-label-sm text-label-sm">Não respondida</span>
+<button class="text-outline hover:text-primary transition-colors" title="Salvar questão" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+</div>
+<!-- Enunciado -->
+<div class="flex flex-col gap-space-sm text-on-surface font-body-md text-body-md leading-relaxed">
+<p>
+          Compostos organoclorados persistentes, amplamente utilizados na agricultura no século passado, apresentam alta lipossolubilidade e baixíssima taxa de degradação metabólica pelos seres vivos. Em um ecossistema aquático continental contaminado por esses defensivos agrícolas, verificou-se que a concentração do poluente aumenta progressivamente a cada nível trófico consecutivo ao longo da cadeia alimentar.
+        </p>
+<p class="font-semibold text-on-surface pt-space-xs">
+          Nesse cenário de bioacumulação trófica, o organismo que apresentará a maior concentração residual do poluente por grama de biomassa corporal é o:
+        </p>
+</div>
+<!-- Alternativas -->
+<div aria-label="Alternativas da questão 98" class="flex flex-col gap-space-xs pt-space-xs" role="radiogroup">
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q98" type="radio" value="A"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">A</span>
+<span class="font-body-md text-body-md text-on-surface">Fitoplâncton produtor presente nas camadas fóticas.</span>
+</label>
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q98" type="radio" value="B"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">B</span>
+<span class="font-body-md text-body-md text-on-surface">Zooplâncton herbívoro que filtra os microrganismos aquáticos.</span>
+</label>
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q98" type="radio" value="C"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">C</span>
+<span class="font-body-md text-body-md text-on-surface">Peixe carnívoro de pequeno porte consumidor secundário.</span>
+</label>
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q98" type="radio" value="D"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">D</span>
+<span class="font-body-md text-body-md text-on-surface">Ave piscívora que atua como predador de topo na cadeia trófica.</span>
+</label>
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q98" type="radio" value="E"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">E</span>
+<span class="font-body-md text-body-md text-on-surface">Molusco filtrador fixado aos substratos rochosos litorâneos.</span>
+</label>
+</div>
+<!-- Card Action Footer -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-sm">
+<div class="flex items-center gap-space-md">
+<button class="px-space-lg py-space-sm bg-primary text-on-primary rounded-lg font-label-lg text-label-lg hover:bg-primary-container transition-all" type="button">
+            Responder
+          </button>
+<button class="flex items-center gap-space-xs text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+            Resolução comentada
+          </button>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">pie_chart</span>
+          Taxa de acerto global: <span class="font-bold text-on-surface">78%</span> (44.180 resoluções)
+        </div>
+</div>
+</article>
+<!-- Card 3: ENEM 2024 Ciências Humanas / História -->
+<article class="flex flex-col bg-surface-container-lowest rounded-xl shadow-[0_1px_3px_rgba(32,40,36,0.04)] p-space-lg gap-space-md">
+<!-- Card Top Metadata -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-high text-primary font-label-md text-label-md font-semibold">
+            ENEM 2024 Regular
+          </span>
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+            História do Brasil
+          </span>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+            Segundo Reinado &amp; Cidadania
+          </span>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+            Item #54
+          </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center gap-1 text-error font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+            Difícil TRI
+          </span>
+<span class="text-outline text-label-sm">•</span>
+<span class="text-outline font-label-sm text-label-sm">Não respondida</span>
+<button class="text-outline hover:text-primary transition-colors" title="Salvar questão" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+</div>
+<!-- Enunciado com Texto de Apoio / Citação Editorial -->
+<div class="flex flex-col gap-space-sm text-on-surface font-body-md text-body-md leading-relaxed">
+<div class="p-space-md bg-surface-container-low rounded-lg border-l-2 border-primary-container text-on-surface font-body-sm text-body-sm italic">
+          "A Lei Saraiva (1881) introduziu o título de eleitor e o voto direto, mas impôs a exigência do teste de alfabetização para a qualificação eleitoral, reduzindo de forma drástica o corpo de votantes no Império de mais de 1 milhão para menos de 150 mil cidadãos. A justificativa retórica de modernizar as práticas republicanas ocultava o receio das elites tradicionais diante da crescente mobilização urbana."
+          <span class="block not-italic font-label-sm text-label-sm text-outline mt-space-xs font-mono">
+            CARVALHO, J. M. A construção da ordem / Teatro de sombras. Rio de Janeiro: Civilização Brasileira, 2003 (adaptado).
+          </span>
+</div>
+<p class="font-semibold text-on-surface pt-space-xs">
+          Sob a ótica da dinâmica política do Brasil Império tardio, a reforma eleitoral descrita refletiu uma estratégia institucional direcionada a:
+        </p>
+</div>
+<!-- Alternativas -->
+<div aria-label="Alternativas da questão 54" class="flex flex-col gap-space-xs pt-space-xs" role="radiogroup">
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q54" type="radio" value="A"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">A</span>
+<span class="font-body-md text-body-md text-on-surface">Restringir o sufrágio popular para conter a ascensão de novas forças políticas nas províncias centrais.</span>
+</label>
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q54" type="radio" value="B"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">B</span>
+<span class="font-body-md text-body-md text-on-surface">Extinguir de imediato o clientelismo coronelista mediante a substituição integral do Poder Moderador.</span>
+</label>
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q54" type="radio" value="C"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">C</span>
+<span class="font-body-md text-body-md text-on-surface">Assegurar ampla representatividade às camadas libertas recém-ingressas no mercado de trabalho livre.</span>
+</label>
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q54" type="radio" value="D"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">D</span>
+<span class="font-body-md text-body-md text-on-surface">Equalizar a distribuição de bancadas parlamentares entre as províncias do Norte e do Sul açucareiro.</span>
+</label>
+<label class="group flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="sr-only" name="q54" type="radio" value="E"/>
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center font-bold group-hover:bg-primary-container group-hover:text-on-primary transition-colors">E</span>
+<span class="font-body-md text-body-md text-on-surface">Consolidar o pacto federativo descentralizado nos moldes constitucionais estadunidenses da época.</span>
+</label>
+</div>
+<!-- Card Action Footer -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-sm">
+<div class="flex items-center gap-space-md">
+<button class="px-space-lg py-space-sm bg-primary text-on-primary rounded-lg font-label-lg text-label-lg hover:bg-primary-container transition-all" type="button">
+            Responder
+          </button>
+<button class="flex items-center gap-space-xs text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+            Resolução comentada
+          </button>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">pie_chart</span>
+          Taxa de acerto global: <span class="font-bold text-on-surface">34%</span> (28.910 resoluções)
+        </div>
+</div>
+</article>
+</div>
+<!-- Minimalist Academic Pagination -->
+<nav aria-label="Navegação de páginas" class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-xl pb-space-lg">
+<div class="font-label-sm text-label-sm text-on-surface-variant">
+      Mostrando questões <span class="font-semibold text-on-surface">1–3</span> de <span class="font-semibold text-on-surface">1.840</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-surface-container text-outline font-label-md text-label-md cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+        Anterior
+      </button>
+<div class="flex items-center gap-1 px-space-xs">
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center" type="button">
+          1
+        </button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" type="button">
+          2
+        </button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" type="button">
+          3
+        </button>
+<span class="w-6 text-center text-outline font-label-md">...</span>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" type="button">
+          92
+        </button>
+</div>
+<button class="flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors" type="button">
+        Próxima
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</nav>
+</div></main></div></body></html>

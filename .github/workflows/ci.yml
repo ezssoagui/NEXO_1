@@ -1,0 +1,22 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Tipos
+        run: npm run typecheck
+      - name: Testes de regras (Vitest)
+        run: npm test
+      - name: Migrações aplicam do zero (PGlite)
+        run: npm run db:migrate
+      - name: Build
+        run: npm run build
+        env: { NEXO_ENV: local }

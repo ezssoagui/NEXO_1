@@ -1,0 +1,448 @@
+NEXO — Product Requirements Document (PRD) & Design Specification
+
+Versão: 1.0 (Consolidada)
+Data: Novembro de 2026
+Produto: NEXO — Plataforma Web de Preparação Adaptativa para o ENEM
+Equipe: Sócios-Fundadores / Engenharia de Produto & Design  
+
+
+
+1. Visão Geral & Proposta de Valor
+
+1.1 Objetivo do Produto
+
+O NEXO é uma plataforma web de aprendizagem adaptativa focada com rigor exclusivo no Exame Nacional do Ensino Médio (ENEM). O produto identifica o estágio real de domínio do estudante em cada subtópico curricular e gera rotas dinâmicas e personalizadas de estudo — equilibrando teoria, questões oficiais, explicações ativas e revisões contínuas.
+
+1.2 Posicionamento & Diferenciais Centrais
+
+
+
+
+
+Motor Adaptativo Determinístico Baseado em Regras: As decisões pedagógicas e de progressão não são caixas-pretas estocásticas; são governadas por regras auditáveis e métricas claras de evidência.
+
+
+
+Acervo Oficial Autêntico: Banco composto estritamente por questões oficiais do Inep (ENEM regulares, PPL e reaplicações). Não há inclusão de questões avulsas de outros vestibulares no banco oficial de questões.
+
+
+
+Explicação Ativa (Active Recall Metacognitivo): O estudante valida seu aprendizado redigindo conceitos fundamentais com suas próprias palavras, com correção estruturada via IA avaliando conteúdo sem pistas prévias.
+
+
+
+Módulo Especializado de Redação ENEM: Avaliação fundamentada nas 5 competências oficiais (0 a 1000 pontos em degraus de 40), integração com a cartilha oficial, reescrita de trechos críticos e repertórios produtivos.
+
+
+
+2. Personas & Jornada do Usuário
+
+2.1 Personas
+
+
+
+
+
+O Vestibulando Focado (Medicina / Concorridos): Precisa identificar micro-lacunas em conteúdos de alta incidência, maximizar velocidade de resolução e atingir 900+ na redação com reescritas pontuais.
+
+
+
+O Estudante de Escola Pública / Autodidata: Busca um guia autônomo e confiável que diga exatamente o que priorizar diariamente sem custos proibitivos de cursinhos presenciais.
+
+
+
+O Aluno em Reta Final: Necessita de diagnóstico progressivo veloz, simulados com questões inéditas e cadernos automáticos de erros para estancar perdas recorrentes.
+
+2.2 Macrofluxo da Jornada
+
+
+
+
+
+Onboarding Ágil: Cadastro limpo (nome, e-mail, senha, ano-alvo, idioma estrangeiro). Sem diagnósticos obrigatórios ou testes de nivelamento forçados.
+
+
+
+Dashboard (Início): Proporção áurea de ~70% foco pedagógico (recomendações inteligentes filtradas por Aprender, Melhorar, Aprofundar, Revisar) e ~30% visão de ritmo pessoal (streak, XP, atalhos).
+
+
+
+Trilha de Estudo (Estudar): Navegação por área (Matemática, Naturezas, Humanas, Linguagens) → Disciplina → Tópico → Subtópico/Módulo com microaulas, exemplos e fixação.
+
+
+
+Prática Adaptativa (Questões): Resolução de questões avulsas ou baterias, anotação automática de erros no Caderno de Erros com classificação de falhas e método CPE (Comando, Prova e Eliminação).
+
+
+
+Laboratório de Redação: Ambiente imersivo de escrita focado (30 linhas pautadas oficiais, cronômetro de prova, contadores de palavras e salvamento em nuvem) seguido de diagnóstico analítico por competência.
+
+
+
+Mapeamento de Domínio (Desempenho): Visão clara do índice de domínio curricular $D$, cobertura de habilidades e histórico sem notas TRI artificiais.
+
+
+
+3. Diretrizes de Design & Sistema Visual
+
+3.1 Identidade Visual & Princípios de Interface
+
+
+
+
+
+Estética Acadêmica Minimalista: Interfaces limpas, arejadas e sem distrações visuais ou elementos decorativos desnecessários. Respiros generosos e tipografia refinada.
+
+
+
+Sem Fricção no Estudo: Foco obsessivo na legibilidade das questões, contraste padrão WCAG AAA para longas jornadas de estudo e menus que recolhem discretamente.
+
+3.2 Design System — Paleta Oficial "Verde-Petróleo & Off-White"
+
+
+
+
+
+Verde-Petróleo (Cor Primária & Menus): #395950
+
+
+
+Verde Secundário (Ações, Botões & Seleções): #4D7064
+
+
+
+Off-White Quente (Fundo da Plataforma): #F7F6F2
+
+
+
+Branco Puro (Cards, Folha de Redação & Superfícies): #FFFFFF
+
+
+
+Amarelo Pastel Suave (Destaques, Prazos & Gamificação): #FDE68A / #FEF3C7 (Badge text: #92400E)
+
+
+
+Grafite Escuro (Tipografia Principal): #202824
+
+
+
+Verde Suave (Fundos de Badges & Indicadores de Apoio): #E1EAE4
+
+
+
+Bordas & Divisores Sutis: #E5E7EB / #D1D5DB
+
+3.3 Tipografia & Escala
+
+
+
+
+
+Fonte Principal: Inter / Plus Jakarta Sans para máxima legibilidade em tela.
+
+
+
+Hierarquia:
+
+
+
+
+
+H1 / Títulos Principais: 24px–28px, semi-bold ou normal com peso balanceado.
+
+
+
+H2 / Seções: 18px–20px, medium.
+
+
+
+Corpo de Texto & Questões: 15px–16px, leading-relaxed (1.6 a 1.75).
+
+
+
+Metadados, Labels & Badges: 12px–13px, regular/medium.
+
+
+
+4. Requisitos Funcionais por Módulo
+
+4.1 Início (Dashboard)
+
+
+
+
+
+Exibição de cards de prioridade imediata (Próximo Passo Adaptativo).
+
+
+
+Filtros rápidos de intenção pedagógica: Aprender (conteúdos novos), Melhorar (erros recentes), Aprofundar (alta incidência) e Revisar (retenção FSRS).
+
+
+
+Resumo lateral compacto: indicador de streak diário, XP semanal discreto e atalho para o Mapa de Domínio.
+
+4.2 Estudar & Trilhas Curriculares
+
+
+
+
+
+Organização em árvore curricular clara: Área → Disciplina (ex: Biologia, Matemática) → Tópico (ex: Trigonometria) → Módulo (ex: Ciclo Trigonométrico & Arcos).
+
+
+
+Interface de aula estruturada: microaula teórica essencial, visualizações gráficas explicativas, exercícios resolvidos passo a passo e bloco de Explicação Ativa.
+
+
+
+Sistema de bloqueio zero: o estudante possui plena autonomia para navegar e estudar qualquer tópico sem pré-requisitos compulsórios.
+
+4.3 Banco de Questões & Resolução
+
+
+
+
+
+Filtro avançado e intuitivo: Área, Disciplina, Subtópico, Ano do ENEM (2009–2025+), Tipo de Prova (Regular / PPL / Reaplicação) e Dificuldade (Fácil, Média, Difícil).
+
+
+
+Resolução ergonômica: enunciado limpo, ampliação modal de figuras e gráficos, descarte/riscado de alternativas eliminadas e cronômetro opcional.
+
+
+
+Gabarito comentado pedagógico liberado imediatamente após confirmação (em questões avulsas) ou ao final (em baterias e simulados).
+
+
+
+Classificação de erros opcional (lacuna conceitual, atenção, procedimental) e aplicação do método CPE para Humanas/Linguagens.
+
+4.4 Redação & Escrita Imersiva
+
+
+
+
+
+Modo Escrita Focado:
+
+
+
+
+
+Folha oficial pautada de 30 linhas com numeração lateral fixa (01 a 30).
+
+
+
+Tema oficial destacado e centralizado logo acima da folha de escrita.
+
+
+
+Barra de topo com cronômetro regressivo de prova, contador de palavras e caracteres, contador de linhas preenchidas (ex: 24/30 linhas) e botão primário Enviar Redação.
+
+
+
+Diagnóstico das 5 Competências:
+
+
+
+
+
+Análise pormenorizada de C1, C2, C3, C4 e C5 com justificativas referenciando trechos do texto.
+
+
+
+Ferramenta de reescrita focada no parágrafo ou competência mais frágil.
+
+4.5 Desempenho & Mapa de Domínio
+
+
+
+
+
+Índice de Domínio Ponderado ($D$):
+$$D = 0{,}50R + 0{,}25C + 0{,}15T + 0{,}10M$$
+
+
+
+
+
+$R$ = Resolução de questões (ponderada por fácil 50%, média 35%, difícil 15%)
+
+
+
+$C$ = Compreensão conceitual (evidenciada nas explicações ativas)
+
+
+
+$T$ = Transferência (acerto em questão inédita/equivalente)
+
+
+
+$M$ = Retenção e memória (revisões espaçadas via FSRS)
+
+
+
+Estados de aprendizagem transparentes: Não Avaliado, Em Aprendizagem, Provisório e Consolidado.
+
+
+
+Cobertura Curricular versus Domínio Curricular exibidos separadamente.
+
+
+
+5. Regras de Negócio, Planos & Limites de IA
+
+
+
+
+
+Funcionalidade
+
+Gratuito
+
+Plus
+
+Pro
+
+
+
+Banco de Questões Oficiais
+
+20 / dia
+
+Ilimitado
+
+Ilimitado
+
+
+
+Sessões Adaptativas
+
+2 / dia
+
+Ilimitado
+
+Ilimitado
+
+
+
+Aulas & Teoria
+
+Essencial
+
+Integral
+
+Integral
+
+
+
+Flashcards (FSRS)
+
+20 / dia
+
+Ilimitado
+
+Ilimitado
+
+
+
+Explicações Ativas (IA)
+
+1 / dia
+
+5 / dia
+
+15 / dia
+
+
+
+Redações Completas (IA)
+
+1 / mês
+
+6 / mês
+
+12 / mês
+
+
+
+Reescritas de Redação
+
+3 / mês
+
+20 / mês
+
+60 / mês
+
+
+
+Simulados Oficiais
+
+1 / mês
+
+Ilimitado
+
+Ilimitado
+
+
+
+Mapa de Domínio & Perfil
+
+Completo
+
+Completo
+
+Completo
+
+
+
+6. Telas Mapeadas & Estado Atual no Canvas
+
+
+
+
+
+NEXO — Início ({{DATA:SCREEN:SCREEN_23}}): Hub adaptativo com paleta verde-petróleo & off-white.
+
+
+
+NEXO — Estudar & Trilhas ({{DATA:SCREEN:SCREEN_21}}): Hub principal das quatro grandes áreas do ENEM.
+
+
+
+NEXO — Estudar: Matemática ({{DATA:SCREEN:SCREEN_13}}): Trilha de conteúdos e subtópicos de Matemática.
+
+
+
+NEXO — Estudar: Biologia ({{DATA:SCREEN:SCREEN_15}}): Visão estruturada dos módulos de Ciências da Natureza.
+
+
+
+NEXO — Estudar: Trigonometria ({{DATA:SCREEN:SCREEN_38}}): Detalhamento dos módulos teóricos de trigonometria.
+
+
+
+NEXO — Módulo 2: Ciclo Trigonométrico ({{DATA:SCREEN:SCREEN_17}}): Visão de tópicos e aulas do módulo específico.
+
+
+
+NEXO — Aula: Ciclo Trigonométrico ({{DATA:SCREEN:SCREEN_19}}): Leitura de microaula e explicação ativa integrada.
+
+
+
+NEXO — Banco de Questões ({{DATA:SCREEN:SCREEN_11}}): Busca de itens oficiais com filtros e listagem limpa.
+
+
+
+NEXO — Resolução de Questão ({{DATA:SCREEN:SCREEN_30}}): Interface de prova, descarte de alternativas e CPE.
+
+
+
+NEXO — Escrever Redação (Modo Focado) ({{DATA:SCREEN:SCREEN_7}}): Folha de 30 linhas pautadas, tema centralizado, cronômetro e envio.
+
+
+
+NEXO — Desempenho & Mapa de Domínio ({{DATA:SCREEN:SCREEN_32}}): Dashboard analítico das dimensões de aprendizagem.
+
