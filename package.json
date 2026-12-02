@@ -22,7 +22,8 @@
     "content:batch": "tsx --conditions=react-server scripts/content-generation/batch.ts",
     "test:db": "supabase test db",
     "import:enem-api": "tsx --conditions=react-server scripts/import-enem/from-api.ts",
-    "acervo:completo": "tsx --conditions=react-server scripts/import-enem/acervo-completo.ts"
+    "acervo:completo": "tsx --conditions=react-server scripts/import-enem/acervo-completo.ts",
+    "demo:avancado": "tsx --conditions=react-server scripts/db/demo-avancado.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.3.16",

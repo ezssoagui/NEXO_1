@@ -12,6 +12,8 @@ npm run dev                     # http://localhost:3000
 ```
 Usuários locais: `estudante@nexo.local` / `Nexo@estudo2026` · `admin@nexo.local` / `Nexo@admin2026` (o admin configura MFA/TOTP no primeiro acesso, com qualquer app autenticador).
 
+Perfil de demonstração com domínio alto (opcional, depois do `acervo:completo` e com o servidor parado): `npm run demo:avancado` cria `avancado@nexo.local` / `Nexo@avancado2026`, com ~8 semanas de prática simulada pelo pipeline real e evidências marcadas como `demonstracao` no restante do currículo. Só no ambiente local.
+
 Sem `OPENAI_API_KEY`, as funções de IA rodam em **modo simulado rotulado** (só no ambiente local): não geram evidência, não consomem franquia e não entram nos indicadores. Sem `ASAAS_API_KEY`, o checkout abre uma tela de **pagamento simulado**. Os preços começam nulos (decisão em aberto): defina-os em Admin → Financeiro para testar assinaturas.
 
 ## Acervo
@@ -30,6 +32,7 @@ O banco contém uma **amostra sintética** (37 questões escritas pela equipe, m
 | `npm run curriculum:build` | regenera o currículo a partir do Checklist 160+ e da matriz |
 | `npm run import:enem -- --ano 2023` | carrega o staging do Inep como rascunho |
 | `npm run import:enem-api -- --ano 2023` (ou `--todos`) | importa questões 2009–2023 da API enem.dev para curadoria |
+| `npm run demo:avancado [-- --recriar]` | perfil de demonstração com domínio alto (local) |
 | `npm run benchmark:redacao -- arquivo.jsonl` | IA × notas humanas (critério de discrepância do Inep) |
 | `npm run content:batch -- --tipo microaula` | lacunas de acervo / rascunhos em lote |
 
