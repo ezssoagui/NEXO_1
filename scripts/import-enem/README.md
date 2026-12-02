@@ -36,3 +36,22 @@ npm run import:enem-api -- --todos
 - A API não traz `NU_PARAM_B`, `CO_ITEM` nem resolução: a dificuldade fica provisória (média) e pode ser recalibrada cruzando com os microdados; a resolução própria é escrita na curadoria.
 - Curadoria por questão em `/admin/conteudo/questao/[id]`: conferir texto e gabarito com a prova oficial, classificar (sugestão por IA opcional), escrever a resolução (rascunho por IA opcional), marcar a situação de direitos e publicar. Itens sem gabarito (anulados) não são publicados no banco de prática.
 - As imagens apontam para a enem.dev; antes de publicar, copie-as para o armazenamento próprio (R2) se os direitos permitirem.
+
+## Calibração da dificuldade pelos microdados (regras-v1.1.0)
+
+Critério D′, aprovado pelos sócios em 2026-12-02. A fundamentação está em `docs/relatorios/PESQUISA_CALIBRACAO_DIFICULDADE.md`.
+
+```
+npm run calibrar:itens       # extrai só ITENS_PROVA_<ano>.csv dos pacotes do Inep (HTTP Range, ~1–2 MB/ano)
+npm run calibrar:analise     # cruzamento e relatório (somente leitura)
+npm run calibrar:aplicar     # SIMULAÇÃO do plano (padrão: nada é gravado)
+npm run calibrar:aplicar -- --aplicar             # backup verificável + transação em lote + verificação
+npm run calibrar:aplicar -- --verificar           # confere o banco contra o plano (vazio = aplicado)
+npm run calibrar:aplicar -- --reverter <backup>   # restaura a partir de data/backups/calibracao-*
+npm run cobertura            # cobertura curricular e déficit por habilidade (somente leitura)
+```
+
+- **Identificação do caderno:** o caderno de origem de cada bloco é descoberto pela sequência de gabaritos (concordância ≥ 80%), comparando a posição relativa dentro da área. A numeração dos arquivos muda entre anos.
+- **Dificuldade:** terços de `b` por área, com cortes fixos em `src/config/pedagogy.ts`. Itens com `a` < 0,65 ficam como média provisória "baixa discriminação". Itens fora do cálculo da TRI ficam como média provisória "sem parâmetro".
+- **Itens problemáticos:** anulados pelo Inep são despublicados; gabarito divergente e bisserial negativa vão para curadoria (`em_validacao`), com o motivo em `import_issues`.
+- **Garantias:** os IDs são preservados. Evidências afetadas são reprocessadas e o domínio é recalculado. Auditoria em `audit_logs`, `content_reviews` e `app_config.calibracao_dificuldade`. Os backups em `data/backups/` contêm dados de estudantes e não são versionados.

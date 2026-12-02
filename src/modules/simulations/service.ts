@@ -82,7 +82,10 @@ export async function getAttempt(userId: string, attemptId: string) {
 /** caderno da prova SEM gabarito (5.9) */
 export async function examQuestions(userId: string, attemptId: string) {
   const { items } = await getAttempt(userId, attemptId);
-  return Promise.all(items.map((it) => getPublicQuestion(it.questionId)));
+  // itens retirados para curadoria ou anulados depois da montagem ficam fora do caderno (vínculo preservado)
+  const db = await getDb();
+  const live = new Set((await db.select({ id: schema.questions.id }).from(schema.questions).where(and(inArray(schema.questions.id, items.map((i) => i.questionId)), eq(schema.questions.status, "publicado")))).map((q) => q.id));
+  return Promise.all(items.filter((it) => live.has(it.questionId)).map((it) => getPublicQuestion(it.questionId)));
 }
 
 export async function saveExamAnswer(userId: string, attemptId: string, p: { questionId: string; selected?: string | null; marked?: boolean; eliminated?: string[]; confidence?: number | null }) {
@@ -114,9 +117,10 @@ export async function finishExam(userId: string, attemptId: string) {
   const answers = attempt.answers as Record<string, { selected?: string | null; eliminated?: string[]; confidence?: number | null }>;
   const context = exam.kind === "diagnostico" ? "diagnostico" : "simulado";
   await recordAttempts(userId, items.map((it) => ({ questionId: it.questionId, selected: answers[it.questionId]?.selected ?? null, eliminated: answers[it.questionId]?.eliminated, confidence: answers[it.questionId]?.confidence ?? null })), context, attempt.id);
-  const qs = await db.select({ id: schema.questions.id, answerKey: schema.questions.answerKey, annulled: schema.questions.annulled }).from(schema.questions).where(inArray(schema.questions.id, items.map((i) => i.questionId)));
+  const qs = await db.select({ id: schema.questions.id, answerKey: schema.questions.answerKey, annulled: schema.questions.annulled, status: schema.questions.status }).from(schema.questions).where(inArray(schema.questions.id, items.map((i) => i.questionId)));
   const qBy = new Map(qs.map((q) => [q.id, q]));
-  const result = examResult(items.map((it) => ({ questionId: it.questionId, areaCode: it.areaCode, answerKey: qBy.get(it.questionId)!.answerKey, annulled: qBy.get(it.questionId)!.annulled })), answers);
+  // anulado ou retirado (não publicado) não entra na correção
+  const result = examResult(items.map((it) => ({ questionId: it.questionId, areaCode: it.areaCode, answerKey: qBy.get(it.questionId)!.answerKey, annulled: qBy.get(it.questionId)!.annulled || qBy.get(it.questionId)!.status !== "publicado" })), answers);
   const now = new Date();
   const elapsed = attempt.elapsedMs + (attempt.status === "em_andamento" && attempt.lastResumedAt ? now.getTime() - attempt.lastResumedAt.getTime() : 0);
   const [a] = await db.update(schema.examAttempts).set({ status: "finalizado", finishedAt: now, elapsedMs: elapsed, result }).where(eq(schema.examAttempts.id, attemptId)).returning();
@@ -135,7 +139,7 @@ export async function examReview(userId: string, attemptId: string) {
     attempt, exam,
     items: items.map((it) => {
       const q = qBy.get(it.questionId)!;
-      return { position: it.position, questionId: q.id, areaCode: it.areaCode, year: q.year, stem: q.stem, alternatives: q.alternatives, answerKey: q.answerKey, solution: q.solution, selected: answers[q.id]?.selected ?? null, annulled: q.annulled };
+      return { position: it.position, questionId: q.id, areaCode: it.areaCode, year: q.year, stem: q.stem, alternatives: q.alternatives, answerKey: q.answerKey, solution: q.solution, selected: answers[q.id]?.selected ?? null, annulled: q.annulled || q.status !== "publicado" };
     }),
   };
 }

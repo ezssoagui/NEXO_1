@@ -4,7 +4,7 @@ import { applyPaymentEvent, effectivePlan, expire, planChangeKind, prorationCent
 import { canReserve, periodKey } from "@/modules/quotas/policy";
 import { newCardState, reviewCard } from "@/modules/reviews/fsrs";
 import { checkEvaluation, estimateLines, precheck, discrepancy, type EssayEvaluation } from "@/modules/essays/validation";
-import { cpeApplies, difficultyFromParamB, equivalentSearchOrder, structuralTwinChecks, twinApproved } from "@/modules/questions/rules";
+import { cpeApplies, difficultyFromParams, equivalentSearchOrder, structuralTwinChecks, twinApproved } from "@/modules/questions/rules";
 import { composeExam, examResult } from "@/modules/simulations/compose";
 
 describe("gamificação (9.3, 9.5)", () => {
@@ -100,11 +100,15 @@ describe("questões (2.6, 3.7, 5.5, 2.12)", () => {
     expect(cpeApplies({ areaCode: "MT", difficulty: "dificil", isCorrect: false })).toBe(false);
     expect(cpeApplies({ areaCode: "LC", difficulty: "dificil", isCorrect: true })).toBe(false);
   });
-  it("NU_PARAM_B → três níveis", () => {
-    expect(difficultyFromParamB(0.4)?.difficulty).toBe("facil");
-    expect(difficultyFromParamB(1.5)?.difficulty).toBe("media");
-    expect(difficultyFromParamB(2.7)?.difficulty).toBe("dificil");
-    expect(difficultyFromParamB(null)).toBeNull();
+  it("critério D′: terços de b por área, a ≥ 0,65, ausência de parâmetro", () => {
+    // mesmo b, áreas diferentes → faixas diferentes (escalas independentes)
+    expect(difficultyFromParams({ areaCode: "LC", a: 2, b: 1.2 })).toEqual({ difficulty: "dificil", source: "oficial_param_b" });
+    expect(difficultyFromParams({ areaCode: "MT", a: 2, b: 1.2 })).toEqual({ difficulty: "facil", source: "oficial_param_b" });
+    expect(difficultyFromParams({ areaCode: "MT", a: 2, b: 1.558 }).difficulty).toBe("media"); // limite inclusivo
+    expect(difficultyFromParams({ areaCode: "MT", a: 2, b: 2.274 }).difficulty).toBe("dificil");
+    expect(difficultyFromParams({ areaCode: "CN", a: 0.64, b: 61 })).toEqual({ difficulty: "media", source: "provisoria_baixa_discriminacao" });
+    expect(difficultyFromParams({ areaCode: "CN", a: 0.65, b: 61 }).source).toBe("oficial_param_b");
+    expect(difficultyFromParams({ areaCode: "CH", a: null, b: null })).toEqual({ difficulty: "media", source: "provisoria_sem_parametro" });
   });
   it("gêmea: busca oficial → gêmea validada → geração", () => {
     expect(equivalentSearchOrder({ officialUnseen: ["q"], approvedTwinsUnseen: ["t"], generationAllowed: true }).kind).toBe("oficial");

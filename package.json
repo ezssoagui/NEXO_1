@@ -23,7 +23,11 @@
     "test:db": "supabase test db",
     "import:enem-api": "tsx --conditions=react-server scripts/import-enem/from-api.ts",
     "acervo:completo": "tsx --conditions=react-server scripts/import-enem/acervo-completo.ts",
-    "demo:avancado": "tsx --conditions=react-server scripts/db/demo-avancado.ts"
+    "demo:avancado": "tsx --conditions=react-server scripts/db/demo-avancado.ts",
+    "calibrar:itens": "python scripts/import-enem/inep_itens.py baixar --anos 2009-2023 && python scripts/import-enem/inep_itens.py normalizar --anos 2009-2023",
+    "calibrar:analise": "tsx --conditions=react-server scripts/import-enem/calibrar.ts",
+    "calibrar:aplicar": "tsx --conditions=react-server scripts/import-enem/aplicar-calibracao.ts",
+    "cobertura": "tsx --conditions=react-server scripts/import-enem/cobertura.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.3.16",

@@ -2,18 +2,32 @@
  * Regras puras do banco de questões (2.4, 2.6, 2.12, 3.7, 5.5, 7.6).
  */
 import { z } from "zod";
-import type { Difficulty } from "@/config/pedagogy";
+import { DIFFICULTY_CALIBRATION, type Difficulty, type DifficultySource } from "@/config/pedagogy";
+
+/** cortes fixos de regras-v1.0.0, mantidos só para comparação histórica nos relatórios */
+export const LEGACY_PARAM_B_THRESHOLDS = { media: 1.0, dificil: 2.0 } as const;
 
 /**
- * 3.7 — NU_PARAM_B (escala logit dos microdados) → três níveis simples.
- * Limites experimentais e configuráveis; NÃO estimam nota TRI e não se tornam pontuação fixa.
+ * 3.7 — critério D′ (regras-v1.1.0): parâmetros oficiais → três níveis simples, por área.
+ * - sem b (item descartado da TRI) → média provisória "sem parâmetro";
+ * - a < mínimo de discriminação → média provisória "baixa discriminação";
+ * - senão, terços congelados de b da área.
+ * Não estima nota TRI e não vira pontuação fixa.
  */
-export const PARAM_B_THRESHOLDS = { media: 1.0, dificil: 2.0 } as const;
-export function difficultyFromParamB(b: number | null | undefined): { difficulty: Difficulty; source: "oficial_param_b" | "pedagogica_provisoria" } | null {
-  if (b === null || b === undefined || !Number.isFinite(b)) return null;
-  const difficulty: Difficulty = b >= PARAM_B_THRESHOLDS.dificil ? "dificil" : b >= PARAM_B_THRESHOLDS.media ? "media" : "facil";
+export function difficultyFromParams(p: { areaCode: string; a: number | null | undefined; b: number | null | undefined }): { difficulty: Difficulty; source: DifficultySource } {
+  const cuts = DIFFICULTY_CALIBRATION.cutsByArea[p.areaCode];
+  if (!cuts || p.b === null || p.b === undefined || !Number.isFinite(p.b)) return { difficulty: "media", source: "provisoria_sem_parametro" };
+  if (p.a === null || p.a === undefined || !Number.isFinite(p.a) || p.a < DIFFICULTY_CALIBRATION.minDiscrimination) return { difficulty: "media", source: "provisoria_baixa_discriminacao" };
+  const difficulty: Difficulty = p.b >= cuts.dificil ? "dificil" : p.b >= cuts.media ? "media" : "facil";
   return { difficulty, source: "oficial_param_b" };
 }
+
+export const DIFFICULTY_SOURCE_LABEL: Record<string, string> = {
+  oficial_param_b: "Dificuldade estatística oficial (parâmetro b do Inep, terços por área)",
+  pedagogica_provisoria: "Classificação pedagógica provisória",
+  provisoria_baixa_discriminacao: "Provisória: o parâmetro oficial do item tem baixa discriminação",
+  provisoria_sem_parametro: "Provisória: item sem parâmetro oficial (fora do cálculo da TRI pelo Inep)",
+};
 
 /** 2.6 — CPE somente em erro, questão média/difícil, Linguagens ou Humanas, quando pertinente */
 export function cpeApplies(p: { areaCode: string; difficulty: Difficulty; isCorrect: boolean; cpeEnabled?: boolean }): boolean {

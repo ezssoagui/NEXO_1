@@ -113,7 +113,12 @@ export async function recordAttempts(userId: string, items: AttemptInput[], cont
     let answerKey: string, difficulty: Difficulty, areaCode: string, skills: AttemptEvent["skills"];
     if (it.questionId) {
       const [q] = await db.select().from(schema.questions).where(eq(schema.questions.id, it.questionId));
-      if (!q || q.status !== "publicado") throw notFound("Questão");
+      if (!q) throw notFound("Questão");
+      // item retirado para curadoria/anulado depois de entrar num simulado: fora da correção e sem evidência
+      if (q.status !== "publicado") {
+        if (context === "avulsa") throw notFound("Questão");
+        continue;
+      }
       if (q.annulled) continue;
       answerKey = q.answerKey; difficulty = q.difficulty as Difficulty; areaCode = q.areaCode;
       const cls = await db.select().from(schema.questionClassifications).where(eq(schema.questionClassifications.questionId, q.id));

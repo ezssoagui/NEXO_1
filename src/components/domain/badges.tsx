@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui";
 import type { MasteryState } from "@/config/pedagogy";
 import { STATE_LABEL } from "@/modules/mastery/calc";
+import { DIFFICULTY_SOURCE_LABEL } from "@/modules/questions/rules";
 import { CheckCircle2, Circle, Clock3, Hourglass } from "lucide-react";
 
 export function StateBadge({ state }: { state: MasteryState }) {
@@ -37,7 +38,7 @@ export const DIFFICULTY_LABEL: Record<string, string> = { facil: "Fácil", media
 export function DifficultyBadge({ difficulty, source }: { difficulty: string; source?: string }) {
   const dot = difficulty === "facil" ? "bg-success-fill" : difficulty === "media" ? "bg-accent" : "bg-danger";
   return (
-    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-muted" title={source === "oficial_param_b" ? "Dificuldade a partir do parâmetro oficial (NU_PARAM_B)" : "Classificação pedagógica provisória"}>
+    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-muted" title={DIFFICULTY_SOURCE_LABEL[source ?? ""] ?? DIFFICULTY_SOURCE_LABEL.pedagogica_provisoria}>
       <span className={`h-1.5 w-1.5 rounded-full ${dot}`} /> {DIFFICULTY_LABEL[difficulty] ?? difficulty}
     </span>
   );

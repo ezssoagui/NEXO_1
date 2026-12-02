@@ -4,7 +4,14 @@
  * calibrados no piloto (2.15, 8.10). Agentes não podem alterá-los sem decisão dos sócios (15.14).
  * Toda evidência e todo cálculo de domínio registram RULES_VERSION para auditoria/reprocessamento.
  */
-export const RULES_VERSION = "regras-v1.0.0";
+/**
+ * Histórico:
+ * - regras-v1.0.0 — versão inicial.
+ * - regras-v1.1.0 (2026-12-02, aprovada pelos sócios) — dificuldade oficial pelo critério D′
+ *   (DIFFICULTY_CALIBRATION). Pesos, limites e mínimos do motor inalterados.
+ *   Motivação, impacto e testes: docs/relatorios/PESQUISA_CALIBRACAO_DIFICULDADE.md.
+ */
+export const RULES_VERSION = "regras-v1.1.0";
 
 export type Relevance = "baixa" | "media" | "alta";
 export type Difficulty = "facil" | "media" | "dificil";
@@ -20,6 +27,31 @@ export const MASTERY_THRESHOLDS = { provisorio: 70, consolidado: 85 } as const;
 
 /** 8.3 — resolução ponderada por dificuldade */
 export const DIFFICULTY_WEIGHTS: Record<Difficulty, number> = { facil: 0.5, media: 0.35, dificil: 0.15 };
+
+/**
+ * 3.7 — Calibração da dificuldade oficial, critério D′ (aprovado em 2026-12-02; experimental).
+ * - Fonte: NU_PARAM_A/B dos microdados do ENEM 2009–2023 (ITENS_PROVA, Inep).
+ * - Cortes: terços de b por área (escalas TRI das áreas são independentes; dentro da área, as
+ *   edições são equalizadas na escala de referência de 2009 — Inep, Procedimentos de análise, 2021),
+ *   calculados entre os 2.606 itens confirmados com a ≥ 0,65 e CONGELADOS (não recalcular a cada ano).
+ * - a < 0,65 (abaixo de "moderada" em Baker, 2001, Tab. 2-4): b instável → média provisória.
+ * - Faixa = dificuldade estatística para a população do ENEM; não é complexidade cognitiva
+ *   e não é nota TRI (proibida no produto).
+ */
+export const DIFFICULTY_CALIBRATION = {
+  version: "dificuldade-d-linha-v1",
+  minDiscrimination: 0.65,
+  /** b ≥ media → média; b ≥ dificil → difícil; abaixo de media → fácil */
+  cutsByArea: {
+    LC: { media: 0.48, dificil: 1.059 },
+    CH: { media: 0.776, dificil: 1.381 },
+    CN: { media: 1.107, dificil: 1.705 },
+    MT: { media: 1.558, dificil: 2.274 },
+  } as Record<string, { media: number; dificil: number }>,
+} as const;
+
+/** origem da dificuldade registrada em questions.difficulty_source */
+export type DifficultySource = "oficial_param_b" | "pedagogica_provisoria" | "provisoria_baixa_discriminacao" | "provisoria_sem_parametro";
 
 /** 8.4 — mínimos experimentais de evidência por relevância (não são cotas de sessão) */
 export const MIN_EVIDENCE: Record<Relevance, { total: number; facil: number; media: number; dificil: number }> = {

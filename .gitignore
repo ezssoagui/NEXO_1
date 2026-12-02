@@ -18,3 +18,7 @@ data/curriculum/_checklist_rows.json
 # Acervo oficial bruto baixado do Inep (raw/staging)
 data/inep_raw/
 data/inep_staging/
+
+# Backups locais (contêm dados de estudantes)
+data/backups/
+*.stackdump
